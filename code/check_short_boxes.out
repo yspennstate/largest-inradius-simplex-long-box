@@ -1,0 +1,5 @@
+corner determinant histogram: [(0, 1360), (16, 2672), (32, 320), (48, 16)]
+normalized determinant required: >38.98; barrier displacement: 77/50
+120 matchings; determinant tables: 12 other support forms: 338
+maximum degree-32 determinant coefficient: 778819/20000 38.94095
+interval slabs for strict support forms: 6

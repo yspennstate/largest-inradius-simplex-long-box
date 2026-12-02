@@ -1,0 +1,8 @@
+five-projection orbit sizes (two exclusions, regular plus opposite): 24 24 8
+horizontal dual bound (0, 1, 2, 4, 3) 211/100
+horizontal dual bound (0, 1, 2, 5, 6) 89/40
+monotone comparison slabs [1,4.25], [4.5,40]: 15 17
+2*d(F-S)/dx on crossover strip, enclosing interval: -0.7915721839710731 -0.5209602742804034
+crossover bracket sign 2183337177/500000000 -1
+crossover bracket sign 1091668589/250000000 1
+first transition bracket: 1.72107697 < L* < 1.72107699

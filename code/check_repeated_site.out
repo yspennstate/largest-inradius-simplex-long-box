@@ -1,0 +1,7 @@
+affinely independent quadruples: 58
+regular tetrahedra (excluded): 2
+non-regular quadruples checked: 56 x 4 choices of y_0
+sums of |a_i| over non-regular sets: 2.3660, 2.4142, 2.7802
+certified lower bound for the minimum: 0.200962
+attained at corners ((-1, -1, -1), (-1, -1, 1), (-1, 1, -1), (1, -1, -1)) with y_0 = (-1, -1, -1)
+PASS: every non-regular repeated-site value exceeds S(eta) by more than 1/5

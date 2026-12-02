@@ -1,0 +1,1333 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\conv}{\operatorname{conv}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\raggedbottom
+
+\title[The largest inradius of a simplex in a long box]{The largest inradius of a simplex in a long
+four-dimensional box}
+\author{Yitzchak Shmalo}
+\date{December 2026}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\subjclass[2020]{52A40, 52B12, 90C26}
+\keywords{simplex, inradius, box, cube, maximal determinant, Bernstein polynomials}
+
+\begin{abstract}
+For $L\ge1$ let $D_L=[-1,1]^3\times[-L,L]$ and let $\tau_L$ be the largest radius of a ball contained in a
+four-dimensional simplex that lies in $D_L$. For $L=1$ the box is the cube and $\tau_1=3/(1+2\sqrt7)$. We show that the
+optimal simplex of the cube stays optimal, after stretching, up to an explicit length $L_*\approx1.72108$: for
+$1\le L\le L_*$ we have $\tau_L=6/(\sqrt{3+L^{-2}}+3\sqrt{6+L^{-2}}+\sqrt{3+4L^{-2}})$, attained by exactly sixteen
+simplices. Just beyond $L_*$ one vertex of the optimal simplex starts to slide along an
+edge of the box, and $\tau_L$ gains a term of second order in $L-L_*$. For $L\ge10$ we show
+$\tau_L=(3\gamma+\sqrt{\gamma^2+L^{-2}})^{-1}$ with $\gamma=\sqrt3/4$, attained by exactly eight simplices whose
+horizontal projection is a regular tetrahedron with one vertex doubled. For every $L\ge1$ we determine the
+largest inradius among simplices whose vertices project to corners of the cube $[-1,1]^3$; it switches from the
+first family to the second at one length $L_c\approx4.36667$, and it is a lower bound for $\tau_L$. Whether it equals
+$\tau_L$ for $L_*<L<10$ is left open, with numerical evidence that it does.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+A \emph{simplex} in $\R^4$ is the convex hull $X=\conv\{x_0,\dots,x_4\}$ of five affinely independent points, its
+\emph{vertices}. Its \emph{inradius} $r(X)$ is the largest radius of a Euclidean ball contained in $X$. For a real number
+$L\ge1$ we consider the box
+\[
+D_L=[-1,1]^3\times[-L,L]\subset\R^4 ,
+\]
+which has three short sides of length two and one long side of length $2L$. We call the first three coordinates
+\emph{horizontal} and the fourth \emph{vertical}. We ask for
+\[
+\tau_L=\max\{\,r(X):X\subset D_L\text{ a four-dimensional simplex}\,\}.
+\]
+A simplex lies in $D_L$ exactly when its vertices do, so this is a maximization over five-tuples of points of $D_L$.
+The maximum exists: the inradius extends continuously by $0$ to degenerate tuples, and the set of five-tuples is
+compact. Since $D_L\subset D_{L'}$ for $L\le L'$, the function $L\mapsto\tau_L$ is nondecreasing.
+
+For $L=1$ the box is the cube $[-1,1]^4$, and the answer is known from \cite{FourCube}: $\tau_1=3/(1+2\sqrt7)$, attained
+by exactly sixteen simplices. That paper also explains why dimension four is the first interesting case for cubes:
+in dimensions one and three the bound $r\le1/\sqrt n$ is attained by a simplex with all vertices at corners, while
+in dimension four it is not, since there is no Hadamard matrix of order five. The case of a triangle in a square is
+due to Abi-Khuzam and Barbara \cite{AbiKhuzamBarbara}. Nevskii studied many related extremal problems for
+simplices, cubes and balls \cite{NevskiiHomothety,NevskiiBall,NevskiiSurvey}. We have not found the problem for boxes
+with unequal sides in the literature. The present paper treats the simplest such family, in which only one side is
+stretched.
+
+As $L$ grows the problem changes character. A long box admits simplices that use its length, and for $L$ large the
+best simplex turns out to be of a different combinatorial type from the optimal simplex of the cube. The theorems below
+describe the two ends of the range $L\ge1$ exactly, and the transition between them within a natural class of
+simplices.
+
+\subsection{Notation used in the statements}
+Throughout,
+\[
+\eta=L^{-2}\in(0,1],\qquad \gamma=\frac{\sqrt3}{4}.
+\]
+We write $\one=(1,1,1,1)$ and $e_1,\dots,e_4$ for the standard basis of $\R^4$. The symmetry group $\Gamma$ of $D_L$
+consists of the $48$ signed permutations of the three horizontal coordinates combined with the two choices of sign of
+the vertical coordinate; it has order $96$. Images of a simplex under $\Gamma$ have the same inradius, and we count
+maximizers up to the order of their vertices but not up to $\Gamma$. A table of all symbols is at the end of the paper.
+
+\subsection{The short range}
+Let $P_L$ be the simplex with vertices
+\begin{equation}\label{eq:template}
+\begin{aligned}
+&p_0=(-1,-1,-1,-L),\qquad p_1=(-1,1,1,L),\qquad p_2=(1,-1,1,L),\\
+&p_3=(1,1,-1,L),\qquad p_4=(1,1,1,-L).
+\end{aligned}
+\end{equation}
+For $L=1$ this is the optimal simplex of the cube found in \cite{FourCube}: one corner of the cube and the four
+neighbours of the opposite corner. Its inradius is computed in Lemma~\ref{lem:template}:
+\begin{equation}\label{eq:sP}
+s_P(L)=r(P_L)=\frac{6}{\sqrt{3+\eta}+3\sqrt{6+\eta}+\sqrt{3+4\eta}} .
+\end{equation}
+Let
+\begin{equation}\label{eq:f}
+f(\eta)=\sqrt{3+\eta}+\frac{3\eta}{\sqrt{6+\eta}}+\frac{4\eta-6}{\sqrt{3+4\eta}} .
+\end{equation}
+We show in Lemma~\ref{lem:Lstar} that $f$ has exactly one zero $\eta_*$ in $(0,1]$, and we put $L_*=\eta_*^{-1/2}$. It
+satisfies
+\begin{equation}\label{eq:Lstar}
+1.72107697<L_*<1.72107699 .
+\end{equation}
+
+\begin{theorem}\label{thm:A}
+For $1\le L\le L_*$ we have $\tau_L=s_P(L)$. The maximizers are exactly the sixteen images of $P_L$ under $\Gamma$.
+\end{theorem}
+
+In words: if the box is stretched by a factor of at most $L_*$ and the optimal simplex of the cube is stretched with
+it, the simplex stays optimal, and nothing else is optimal.
+
+The function $f$ has a simple meaning, explained in Section~\ref{sec:proofA}: up to the factor $1/36$ it is the rate
+at which the reciprocal inradius of $P_L$ changes when the vertex $p_0$ is moved up its vertical edge of the box, that
+is, toward $(-1,-1,-1,L)$. For $L<L_*$ this move, like every other small move of a vertex into the box, makes the
+inradius smaller. At $L_*$ the first-order change of this one move vanishes, and beyond $L_*$ the move pays.
+
+\subsection{Just beyond the first transition}
+For $0\le k\le 1/6$ put $\bar k=\tfrac12-k$ and
+\begin{equation}\label{eq:F}
+F(k,\eta)=\sqrt{3k^2+\bar k^2\eta}+\frac{\bar k}{2}\sqrt{3+\eta}+\frac32\sqrt{3k^2-k+\tfrac34+\bar k^2\eta}.
+\end{equation}
+Let $Y_{L,k}$ be the simplex with vertices
+\begin{equation}\label{eq:Ffamily}
+\bigl(-1,-1,-1,\,L-4Lk/\bar k\bigr),\quad (-1,1,1,L),\quad (1,-1,1,L),\quad (1,1,-1,L),\quad (1,1,1,-L).
+\end{equation}
+The first vertex lies on the vertical edge of $D_L$ above $(-1,-1,-1)$, at height $-L$ for $k=1/6$ and $L$ for
+$k=0$, so $Y_{L,1/6}=P_L$. We show in Lemma~\ref{lem:Ffamily} that $r(Y_{L,k})=1/F(k,\eta)$; in particular
+$F(1/6,\eta)=1/s_P(L)$.
+
+\begin{theorem}\label{thm:Aprime}
+There is $\delta>0$ such that for $L_*<L<L_*+\delta$ the function $k\mapsto F(k,\eta)$ has a unique minimizer
+$k_L\in(0,1/6)$, $\tau_L=1/F(k_L,\eta)$, and the maximizers are exactly the sixteen images of $Y_{L,k_L}$ under
+$\Gamma$. As $h=L-L_*\downarrow0$,
+\[
+\tau_L=s_P(L)+c\,h^2+o(h^2),\qquad 0.0084361786<c<0.0084361796 ,
+\]
+and the height of the moving vertex, divided by $L$, is $-1+vh+o(h)$ with $1.2918089<v<1.2918091$. In
+particular $\tau_L$ is continuously differentiable at $L_*$, and its second derivative jumps there.
+\end{theorem}
+
+We do not give a numerical value of $\delta$. The proof is a perturbation argument around $L_*$ and gives only
+existence.
+
+\subsection{The long range}
+Let $q_0=(1,1,1)$, $q_1=(1,-1,-1)$, $q_2=(-1,1,-1)$, $q_3=(-1,-1,1)$ be the vertices of a regular tetrahedron
+inscribed in the cube $[-1,1]^3$. The \emph{split tetrahedron} $Z_L$ is the simplex with vertices
+\begin{equation}\label{eq:split}
+(q_0,L),\quad (q_0,-L),\quad (q_1,0),\quad (q_2,0),\quad (q_3,0).
+\end{equation}
+Its horizontal projection is the regular tetrahedron with the vertex $q_0$ used twice, once at the top of the box and
+once at the bottom. We show in Lemma~\ref{lem:split} that
+\begin{equation}\label{eq:S}
+r(Z_L)=\frac1{S(\eta)},\qquad S(\eta)=3\gamma+\sqrt{\gamma^2+\eta}.
+\end{equation}
+
+\begin{theorem}\label{thm:B}
+For $L\ge10$ we have $\tau_L=1/S(\eta)$. The maximizers are exactly the eight images of $Z_L$ under $\Gamma$.
+\end{theorem}
+
+As $L\to\infty$ the value tends to $1/(4\gamma)=1/\sqrt3$, the inradius of the infinite prism over a regular tetrahedron
+inscribed in $[-1,1]^3$.
+
+\subsection{Corner projections and the transition}
+Call a simplex $X\subset D_L$ a \emph{corner-projection simplex} if the horizontal projection of each of its five
+vertices is a corner of $[-1,1]^3$. The simplices $P_L$, $Y_{L,k}$ and $Z_L$ are all of this kind.
+
+\begin{theorem}\label{thm:C}
+For every $L\ge1$ the largest inradius of a corner-projection simplex in $D_L$ equals
+\[
+\sigma_L=\frac{1}{\min\{S(\eta),\ \min_{0\le k\le1/6}F(k,\eta)\}} .
+\]
+There is exactly one $L_c>1$ at which $S(\eta)=\min_kF(k,\eta)$, and $4.366674354<L_c<4.366674356$. For $L<L_c$ the
+minimum is $\min_kF$ and for $L>L_c$ it is $S$.
+\end{theorem}
+
+\begin{corollary}\label{cor:lower}
+For every $L\ge1$, $\tau_L\ge\sigma_L$, with equality for $1\le L<L_*+\delta$ and for $L\ge10$. Moreover
+$\sigma_L\le\tau_L\le\tau_{10}=1/S(1/100)$ for $L\le10$.
+\end{corollary}
+
+At $L=1$ we have $\sigma_1=F(1/6,1)^{-1}=3/(1+2\sqrt7)$, the value of \cite{FourCube}, and $\sigma_L\to1/\sqrt3$ as
+$L\to\infty$.
+
+\subsection{What is open}
+We do not know whether $\tau_L=\sigma_L$ for $L_*+\delta\le L<10$. Numerically it appears to hold: a search from 400
+random starting simplices at each of thirteen values of $L$ between $1$ and $20$ (Remark~\ref{rem:numerics}) found no
+simplex better than $\sigma_L$, and the best value found agreed with $\sigma_L$ to within $10^{-9}$. A proof for the middle range would
+need a way to show that an optimal simplex has corner projections, which is what our arguments for the two ends supply
+in different ways.
+
+\subsection{How the proofs go}
+Theorem~\ref{thm:A} follows the method of \cite{FourCube}, adapted to a box. A volume bound shows that a simplex with
+inradius at least $s_P(L)$ has a large determinant after the vertical coordinate is rescaled to $[-1,1]$. Moving
+coordinates one at a time to $\pm1$ cannot decrease the determinant, and the largest determinant of a simplex with
+corner vertices is attained only by the images of the rescaled $P_L$; this shows that the simplex is close to $P_L$.
+Near $P_L$ a multilinear lower bound for the reciprocal inradius, checked by Bernstein coefficients, finishes the
+proof. Theorem~\ref{thm:Aprime} is a perturbation of this argument at $L_*$. Theorem~\ref{thm:C} reduces to an
+optimization over the heights of the five vertices once the corners are fixed, which we solve exactly for each
+combinatorial type (Section~\ref{sec:corner}). Theorem~\ref{thm:B} uses the first-order condition at a maximizer: for
+$L\ge10$ every vertex of a maximizer must have its horizontal coordinates at $\pm1$, which reduces it to
+Theorem~\ref{thm:C}.
+
+Every numerical inequality used in the proofs is checked by computer in exact rational or outward-rounded interval
+arithmetic; Section~\ref{sec:code} lists the scripts.
+
+\section{Barycentric coordinates, inradius and volume}\label{sec:prelim}
+
+\subsection{Barycentric coordinates}
+Let $X=\conv\{x_0,\dots,x_4\}$ be a simplex in $\R^4$. Its barycentric coordinates are the affine functions
+$\lambda_0,\dots,\lambda_4$ with $\lambda_i(x_j)=1$ if $i=j$ and $0$ otherwise. We write
+$\lambda_i(y)=\langle v_i,y\rangle+\lambda_i(0)$ and call $v_i\in\R^4$ the $i$-th \emph{barycentric gradient}. The
+facet opposite $x_i$ lies in the hyperplane $\lambda_i=0$, and the distance from a point $y\in X$ to that hyperplane is
+$\lambda_i(y)/|v_i|$, where $|\cdot|$ is the Euclidean norm.
+
+\begin{lemma}[{\cite[Lemma~2.1]{FourCube}, \cite[Corollary~2]{NevskiiBall}}]\label{lem:inradius}
+$r(X)=1/\sum_{i=0}^4|v_i|$.
+\end{lemma}
+
+The proof is two lines: a ball of radius $\omega$ about $y$ lies in $X$ if and only if $\lambda_i(y)\ge\omega|v_i|$
+for every $i$; summing over $i$ and using $\sum_i\lambda_i=1$ gives $\omega\sum_i|v_i|\le1$, and the point with
+$\lambda_i(y)=|v_i|/\sum_k|v_k|$ attains equality.
+
+\subsection{Determinants and volume}
+The \emph{augmented matrix} of an ordered simplex $(x_0,\dots,x_4)$ is the $5\times5$ matrix whose $i$-th row is
+$(x_i^{\top},1)$. Its determinant $d(X)$ is the \emph{signed determinant}, and $|d(X)|=4!\operatorname{vol}_4(X)$.
+As a function of the twenty coordinates of the vertices, $d$ is affine in each coordinate when the others are fixed.
+
+\begin{lemma}[{\cite[Lemma~2.2]{FourCube}}]\label{lem:volume}
+Every four-dimensional simplex satisfies $|d(X)|\ge16\cdot5^{5/2}\,r(X)^4=400\sqrt5\,r(X)^4$.
+\end{lemma}
+
+This is the case $n=4$ of the bound $|d(X)|\ge n^{n/2}(n+1)^{(n+1)/2}r(X)^n$, with equality for the regular simplex;
+\cite{FourCube} includes a short proof.
+
+\subsection{Rescaling the long side}\label{sec:rescale}
+It is convenient to rescale the vertical coordinate so that the box becomes the cube $Q=[-1,1]^4$. Let
+\[
+N_L(z_1,z_2,z_3,z_4)=(z_1,z_2,z_3,z_4/L),\qquad M=\operatorname{diag}(1,1,1,\eta),\qquad |a|_M=\sqrt{a^{\top}Ma}.
+\]
+The map $N_L$ sends $D_L$ onto $Q$. If $X\subset D_L$ is a simplex, we call $N_L(X)\subset Q$ its \emph{rescaled}
+simplex, and we use the letter $y_i=N_L(x_i)$ for the rescaled vertices. If $\lambda_i(z)=\langle v_i,z\rangle+\lambda_i(0)$
+are the barycentric coordinates of $X$, then $\lambda_i\circ N_L^{-1}$ are those of $N_L(X)$, with gradients
+$\hat v_i=N_L^{-1}v_i$, that is, $\hat v_i=(v_{i1},v_{i2},v_{i3},Lv_{i4})$, because $N_L^{-1}$ is diagonal. Hence
+$|v_i|=|\hat v_i|_M$, and Lemma~\ref{lem:inradius} reads
+\begin{equation}\label{eq:inradiusM}
+\frac1{r(X)}=\sum_{i=0}^4|\hat v_i|_M ,
+\end{equation}
+where $\hat v_i$ are the barycentric gradients of the rescaled simplex. Below, the gradients of the rescaled $P_L$
+are called $a_i$, and those of the rescaled simplex of a general $X$ are called $b_i$. Also $d(X)=L\,d(N_L(X))$, since $N_L$ divides one
+coordinate by $L$.
+
+We work with rescaled simplices from now on. The reader should keep in mind that two norms appear: the Euclidean norm
+$|\cdot|$ of the cube $Q$, in which the rescaled simplex lives, and the norm $|\cdot|_M$, which measures the true
+inradius through \eqref{eq:inradiusM}.
+
+\section{The stretched simplex \texorpdfstring{$P_L$}{P\_L}}\label{sec:template}
+
+The rescaled simplex $N_L(P_L)$, which we call the \emph{template}, has vertices $p_i^\circ=N_L(p_i)$ that do not
+depend on $L$:
+\[
+p_0^\circ=-\one,\qquad p_j^\circ=\one-2e_j\quad(j=1,2,3,4).
+\]
+To keep the notation light we write $p_i$ for $p_i^\circ$ in this and the next two sections, and $p_{ij}$ for its
+$j$-th coordinate; every $p_{ij}$ is $\pm1$.
+
+\begin{lemma}\label{lem:template}
+The barycentric gradients of the rescaled template are
+\[
+a_0=-\tfrac16\one,\qquad a_j=\tfrac16(\one-3e_j)\quad(j=1,\dots,4),
+\]
+with constant terms $\lambda_0(0)=\tfrac13$ and $\lambda_j(0)=\tfrac16$. Their $M$-norms are
+\[
+\ell_0=\frac{\sqrt{3+\eta}}6,\qquad \ell_1=\ell_2=\ell_3=\frac{\sqrt{6+\eta}}6,\qquad \ell_4=\frac{\sqrt{3+4\eta}}6,
+\]
+and $r(P_L)=1/(\ell_0+\dots+\ell_4)=s_P(L)$ as in \eqref{eq:sP}.
+\end{lemma}
+
+\begin{proof}
+We check that each affine function $\lambda_i(y)=\langle a_i,y\rangle+\lambda_i(0)$ is $1$ at $p_i$ and $0$ at the
+other four vertices. For $i=0$: $\langle a_0,-\one\rangle+\tfrac13=\tfrac46+\tfrac13=1$, and
+$\langle a_0,\one-2e_j\rangle+\tfrac13=-\tfrac26+\tfrac13=0$. For $i=j\ge1$: $\langle a_j,-\one\rangle=-\tfrac16$, so
+$\lambda_j(p_0)=0$; $\langle\one-3e_j,\one-2e_j\rangle=4-2-3+6=5$, so $\lambda_j(p_j)=\tfrac56+\tfrac16=1$; and for
+$k\ne j$, $\langle\one-3e_j,\one-2e_k\rangle=4-2-3=-1$, so $\lambda_j(p_k)=0$. The vector $\one-3e_j$ has entry $-2$
+in position $j$ and $1$ elsewhere, which gives the norms, the last one because the entry $-2$ is then the vertical
+one. The last statement is \eqref{eq:inradiusM}.
+\end{proof}
+
+At $L=1$ we get $s_P(1)=6/(2+4\sqrt7)=3/(1+2\sqrt7)$, as it should be. We also write
+\[
+\rho=\ell_0+\dots+\ell_4=1/s_P(L),\qquad H=\sum_{i=0}^4\frac{Ma_ia_i^{\top}}{\ell_i} .
+\]
+The matrix $H$ satisfies $\tr H=\sum_i a_i^{\top}Ma_i/\ell_i=\rho$.
+
+\begin{lemma}\label{lem:Lstar}
+The function $f$ of \eqref{eq:f} is increasing on $(0,1]$, with $f(\eta)<0$ for small $\eta$ and $f(1)>0$. Its zero
+$\eta_*$ gives $L_*=\eta_*^{-1/2}$ in the interval \eqref{eq:Lstar}. For $1\le L<L_*$ we have $f(\eta)>0$.
+\end{lemma}
+
+\begin{proof}
+The first term of $f$ is increasing, and so is $3\eta/\sqrt{6+\eta}$. The derivative of
+$(4\eta-6)/\sqrt{3+4\eta}$ is $(4(3+4\eta)-2(4\eta-6))/(3+4\eta)^{3/2}=(24+8\eta)/(3+4\eta)^{3/2}>0$. As
+$\eta\to0$, $f\to\sqrt3-6/\sqrt3=-\sqrt3<0$, and $f(1)=2+3/\sqrt7-2/\sqrt7>0$. The bracket \eqref{eq:Lstar} is
+the sign of $f$ at its two ends, evaluated in interval arithmetic (Section~\ref{sec:code}). Since $\eta=L^{-2}$
+decreases in $L$, $f(\eta)>0$ exactly when $L<L_*$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+Throughout this section $1\le L\le L_*$, so $\eta\in[\eta_*,1]$, and $X\subset D_L$ is a simplex with
+$r(X)\ge s_P(L)$. We show that $X$ is an image of $P_L$ under $\Gamma$. Applied to a maximizer, which has
+$r(X)=\tau_L\ge r(P_L)=s_P(L)$, this proves the theorem. The sixteen images are distinct. The permutations of the
+three horizontal coordinates permute $p_1,p_2,p_3$ and fix $P_L$. Every element of $\Gamma$ is a sign change followed
+by such a permutation, so it suffices to show that no sign change other than the identity maps $P_L$ to itself. A sign
+change of the vertical coordinate exchanges the heights $L$ and $-L$, and $P_L$ has two vertices at height $-L$ and
+three at height $L$. A sign change of horizontal coordinates only must therefore preserve the pair $\{p_0,p_4\}$, whose
+horizontal parts are $\mp(1,1,1)$; so it is the identity or $-\mathrm{id}$ on $\R^3$, and $-\mathrm{id}$ sends $p_1$ to
+$(1,-1,-1,L)$, which is not a vertex of $P_L$. Hence the stabilizer of $P_L$ in $\Gamma$ has order $6$, and the orbit
+of $P_L$ has $96/6=16$ elements.
+
+Let $Y=N_L(X)\subset Q$ be the rescaled simplex, with vertices $y_0,\dots,y_4$.
+
+\subsection{Step 1: the determinant is large}
+
+\begin{lemma}\label{lem:localize}
+$|d(Y)|>38.98$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:volume} and Section~\ref{sec:rescale},
+\[
+|d(Y)|=\frac{|d(X)|}{L}\ge\frac{400\sqrt5\,r(X)^4}{L}\ge g(L),\qquad g(L)=\frac{400\sqrt5\,s_P(L)^4}{L}.
+\]
+We show $g>38.98$ on $[1,L_1]$, where $L_1=1.72108$ is a rational number just above $L_*$; working with $L_1$
+rather than $L_*$ keeps every endpoint of the computer checks rational. Put $u=\log L$ and $\varphi=6/s_P$, so that
+\[
+\log g=\log\bigl(400\sqrt5\cdot6^4\bigr)-4\log\varphi-u,\qquad
+\varphi=\sqrt{3+e^{-2u}}+3\sqrt{6+e^{-2u}}+\sqrt{3+4e^{-2u}} .
+\]
+For constants $\alpha,\beta>0$ the function $u\mapsto\log(\alpha+\beta e^{-2u})=\log(e^{\log\alpha}+e^{\log\beta-2u})$ is
+convex, being the logarithm of a sum of exponentials of affine functions. Hence $\sqrt{\alpha+\beta e^{-2u}}$ is
+log-convex. A sum of log-convex functions is log-convex, so $\log\varphi$ is convex in $u$, and $\log g$ is concave
+in $u$. A concave function on an interval is at least the smaller of its two endpoint values. At $L=1$,
+$g(1)=400\sqrt5\cdot3^4/(1+2\sqrt7)^4>46.2$, and $g(L_1)>38.98$; both are checked in interval arithmetic
+(Section~\ref{sec:code}).
+\end{proof}
+
+The constant $38.98$ is chosen just below $g(L_1)$, and $L_1$ is chosen so that $g(L_1)$ is just above $38.98$.
+
+\subsection{Step 2: moving to the corners}
+Let $\epsilon\in\{1,-1\}$ be the sign of $d(Y)$, which is not zero by Lemma~\ref{lem:localize}. The determinant $d$ is
+affine in each of the twenty coordinates $y_{ij}$ of the vertices. Change the coordinates one at a time, in any fixed
+order: when it is the turn of $y_{ij}$, move it along a straight segment to whichever of $\pm1$ does not decrease
+$\epsilon d$ (if $d$ does not depend on $y_{ij}$, to $+1$). Along each segment $d$ is affine, so $\epsilon d$ never
+drops below $|d(Y)|$ on the whole path. After twenty segments every coordinate is $\pm1$, and the five points are
+corners of $Q$ whose determinant has absolute value at least $|d(Y)|>38.98$.
+
+By \cite[Lemma~3.1]{FourCube}, the absolute determinant of five corners of $Q$ takes only the values $0,16,32,48$, and
+the value $48$ is attained exactly by the vertex sets of the sixteen images of the template under the sign changes of
+the coordinates. Hence the terminal corners are such an image, in some order. The sign changes lie in $\Gamma$ and
+commute with $N_L$. After applying one of them to $X$ and to the whole path, and renumbering the vertices, we may
+assume that the path ends at the template, the $i$-th vertex ending at $p_i$. Applying a sign change or renumbering
+multiplies $d$ by $\pm1$ at every point of the path at once, so after these changes there is again a sign $\epsilon$
+for which $\epsilon d$ is nondecreasing along the path and $\epsilon d(Y)=|d(Y)|$. Since the template, in the order
+$p_0,\dots,p_4$, has determinant $-48$ (Lemma~\ref{lem:E} below), this sign is now $\epsilon=-1$: from here on $d(Y)<0$
+and $-d$ is nondecreasing along the path.
+
+Every coordinate moves monotonically along the path, from $y_{ij}$ to $p_{ij}\in\{\pm1\}$. We write
+\begin{equation}\label{eq:t}
+y_{ij}=p_{ij}(1-t_{ij}),\qquad t_{ij}\in[0,2],\qquad T(Y)=\sum_{i=0}^4\sum_{j=1}^4t_{ij}.
+\end{equation}
+So $t_{ij}$ is the distance of $y_{ij}$ from $p_{ij}$, and $Y=N_L(P_L)$ exactly when every $t_{ij}=0$. Along the path
+each $t_{ij}$ in turn decreases linearly to $0$, so $T$ decreases continuously from $T(Y)$ to $0$.
+
+\subsection{Step 3: the displacement matrix}
+Put $\delta_{ij}=-p_{ij}e_j$; it is the unit vector at $p_i$ pointing into $Q$ along the $j$-th axis, and
+$y_i=p_i+\sum_jt_{ij}\delta_{ij}$. Let
+\begin{equation}\label{eq:E}
+E=\sum_{i=0}^4\sum_{j=1}^4t_{ij}\,\delta_{ij}a_i^{\top},
+\end{equation}
+where $a_i$ are the barycentric gradients of the template (Lemma~\ref{lem:template}).
+
+\begin{lemma}\label{lem:E}
+The affine map $\Phi(z)=z+\sum_i\lambda_i(z)\sum_jt_{ij}\delta_{ij}$, where $\lambda_i$ are the barycentric coordinates of
+the template, sends $p_k$ to $y_k$ and has linear part $I+E$. The template, in the order $p_0,\dots,p_4$, has
+determinant $-48$. Consequently $d(Y)=-48\det(I+E)$, and if $\det(I+E)\ne0$ the barycentric gradients of $Y$ are
+$b_i=(I+E)^{-\top}a_i$.
+\end{lemma}
+
+\begin{proof}
+$\Phi(p_k)=p_k+\sum_jt_{kj}\delta_{kj}=y_k$ because $\lambda_i(p_k)$ is $1$ for $i=k$ and $0$ otherwise. The linear part
+of $z\mapsto\lambda_i(z)u$, for a fixed vector $u$, is $ua_i^{\top}$, which gives $I+E$. For the determinant of the
+template, subtract the row $(p_0^{\top},1)=(-1,-1,-1,-1,1)$ of the augmented matrix from the other four rows. The
+row of $p_j$ becomes $2(\one-e_j)^{\top}$ followed by $0$, so expanding along the last column gives
+$d=\det\bigl(2(\one\one^{\top}-I)\bigr)=16\det(\one\one^{\top}-I)$. The matrix $\one\one^{\top}-I$ has the eigenvalue $3$
+once and $-1$ three times, so its determinant is $-3$ and $d=-48$. An affine map multiplies the determinant of the
+augmented matrix by the determinant of its linear part, which gives $d(Y)=-48\det(I+E)$. Finally the barycentric
+coordinates of $Y$ are $\lambda_i\circ\Phi^{-1}$, whose gradients are $(I+E)^{-\top}a_i$.
+\end{proof}
+
+\subsection{Step 4: the barrier}
+Let $T_0=77/50=1.54$.
+
+\begin{lemma}\label{lem:barrier}
+If $t\in[0,2]^{20}$ and $\sum t_{ij}=T_0$, then $48\det(I+E)\le778819/20000=38.94095$.
+\end{lemma}
+
+The proof is in Steps 6 and 7. The lemma gives $T(Y)<T_0$: otherwise the path of Step 2, along which $T$ decreases
+continuously from $T(Y)$ to $0$, passes through a point with $T=T_0$, and at that point
+$48\det(I+E)=-d\ge|d(Y)|>38.98$ by Lemma~\ref{lem:E} and Lemma~\ref{lem:localize}, which contradicts
+Lemma~\ref{lem:barrier}. So from now on
+\[
+t\in R=\Bigl\{t\in[0,2]^{20}:\ \sum t_{ij}<T_0\Bigr\},\qquad \det(I+E)=|d(Y)|/48>0 .
+\]
+
+\subsection{Step 5: a lower bound for the reciprocal inradius}
+By \eqref{eq:inradiusM} and Lemma~\ref{lem:E}, $1/r(X)=\sum_i|b_i|_M$. For each $i$, the Cauchy--Schwarz inequality for
+the inner product $\langle u,v\rangle_M=u^{\top}Mv$ gives
+\[
+|b_i|_M\ge\frac{\langle b_i,a_i\rangle_M}{|a_i|_M}=\frac{a_i^{\top}(I+E)^{-1}Ma_i}{\ell_i}.
+\]
+Summing over $i$, and using $\tr(uv^{\top}A)=v^{\top}Au$,
+\[
+\frac1{r(X)}\ge\tr\bigl((I+E)^{-1}H\bigr),\qquad H=\sum_i\frac{Ma_ia_i^{\top}}{\ell_i}.
+\]
+Multiply by $\det(I+E)>0$, write $\adj$ for the adjugate matrix, so that $\det(I+E)(I+E)^{-1}=\adj(I+E)$, and subtract
+$\rho\det(I+E)$, where $\rho=1/s_P(L)$:
+\begin{equation}\label{eq:J}
+\det(I+E)\Bigl(\frac1{r(X)}-\rho\Bigr)\ge J(t),\qquad J(t)=\tr\bigl(H\adj(I+E)\bigr)-\rho\det(I+E).
+\end{equation}
+At $t=0$ we have $\adj(I)=I$ and $J(0)=\tr H-\rho=0$. Since $r(X)\ge s_P$, the left side of \eqref{eq:J} is at
+most $0$. So it suffices to show that $J(t)>0$ for every nonzero $t\in R$ when $L<L_*$, and to treat $L=L_*$
+separately.
+
+\emph{The linear part of $J$.} For a matrix $U$ and a real number $s\to0$, $\det(I+sU)=1+s\tr U+O(s^2)$ and
+$\adj(I+sU)=I+s(\tr(U)I-U)+O(s^2)$. Hence the derivative of $J$ in the direction $U=\delta_\alpha a_i^{\top}$, for
+$\alpha=(i,j)$, is $\tr(H)\tr(U)-\tr(HU)-\rho\tr U=-\tr(HU)$, and
+\begin{equation}\label{eq:m}
+J(t)=\sum_\alpha m_\alpha t_\alpha+O(|t|^2),\qquad m_{ij}=-a_i^{\top}H\delta_{ij}.
+\end{equation}
+The Cauchy--Schwarz step is an equality at $t=0$ and its error is of second order in $t$, so $m_\alpha$ is also the
+derivative at $t=0$ of $1/r$ along $t_\alpha$.
+
+\begin{lemma}\label{lem:m04}
+$m_{04}=f(\eta)/36$, with $f$ as in \eqref{eq:f}.
+\end{lemma}
+
+\begin{proof}
+Here $\delta_{04}=e_4$ and $a_0=-\one/6$, so $m_{04}=\tfrac16\,\one^{\top}He_4=\tfrac16\sum_i(\one^{\top}Ma_i)(a_i)_4/\ell_i$.
+The products $(\one^{\top}Ma_i)(a_i)_4$ are $(3+\eta)/36$ for $i=0$, $\eta/36$ for $i=1,2,3$ and $(4\eta-6)/36$ for
+$i=4$, by Lemma~\ref{lem:template}. Dividing by the norms $\ell_i$ of that lemma gives
+$\one^{\top}He_4=\tfrac16\bigl(\sqrt{3+\eta}+3\eta/\sqrt{6+\eta}+(4\eta-6)/\sqrt{3+4\eta}\bigr)=f(\eta)/6$.
+\end{proof}
+
+So $m_{04}>0$ for $L<L_*$ and $m_{04}=0$ at $L_*$, by Lemma~\ref{lem:Lstar}. This is the meaning of $f$ promised in the
+introduction. The other nineteen coefficients are positive on the whole range; numerically their minimum over
+$\alpha\ne(0,4)$ decreases from about $0.066$ at $L=1$ to about $0.034$ at $L_*$, and positivity is part of the check in
+Step 7.
+
+We prove
+\begin{equation}\label{eq:G}
+G(t)=J(t)-\frac1{1000}\sum_\alpha m_\alpha t_\alpha\ \ge\ 0\qquad\text{for all }t\in R,\ \eta\in[\eta_*,1].
+\end{equation}
+The range of $\eta$ matters: for $\eta<\eta_*$ the coefficient $m_{04}$ is negative, and \eqref{eq:G} fails for $t$
+supported on the position $(0,4)$.
+For $L<L_*$ every $m_\alpha$ is positive, so \eqref{eq:G} gives $J(t)\ge\frac1{1000}\sum m_\alpha t_\alpha>0$ for
+$t\ne0$, a contradiction. Hence $t=0$ and $Y=N_L(P_L)$, which proves Theorem~\ref{thm:A} for $L<L_*$, given
+Lemma~\ref{lem:barrier} and \eqref{eq:G}.
+
+\subsection{Step 6: reduction to matchings}
+Call a set of positions $(i,j)$ a \emph{matching} if no two of them share a row $i$ or a column $j$.
+
+\begin{lemma}\label{lem:monomials}
+Every monomial of $\det(I+E)$ and of every entry of $\adj(I+E)$, as polynomials in the twenty variables $t_{ij}$, is a
+product $\prod t_{ij}$ over a matching. In particular these polynomials, and $J$ and $G$, have degree at most one in
+each variable, and are affine along $e_\alpha-e_\beta$ whenever $\alpha,\beta$ share a row or a column.
+\end{lemma}
+
+\begin{proof}
+Both $\det(I+E)$ and the entries of $\adj(I+E)$ are sums of signed minors of $E$ (of sizes up to $4$ and $3$). Row $j$
+of $E$ is $\sum_it_{ij}(-p_{ij})a_i^{\top}$; it involves only the variables of column $j$. Expanding a minor on rows
+$j\in S$ multilinearly in its rows gives a sum over choices of one index $i(j)$ for each $j\in S$ of
+$\prod_{j\in S}t_{i(j)j}(-p_{i(j)j})$ times a minor of the matrix with rows $a_{i(j)}^{\top}$. If $i(j)=i(j')$ for some
+$j\ne j'$, that matrix has two equal rows and the term is zero. So the surviving monomials have distinct columns $j$
+and distinct rows $i(j)$. The last statement follows: no monomial contains two variables from the same row or column.
+\end{proof}
+
+The reduction runs as follows. Let $t\in[0,2]^{20}$ with $\sum t_{ij}=T\le T_0$, and suppose two positive entries
+$t_\alpha,t_\beta$ share a row or a column. Move along $t+s(e_\alpha-e_\beta)$; the sum $T$ stays the same, and
+$G$ (or $\det(I+E)$) is affine in $s$. On the segment where both entries are nonnegative, the endpoints are the points
+where one of the two entries is $0$; the other is then $t_\alpha+t_\beta\le T_0<2$, so the segment stays in
+$[0,2]^{20}$. An affine function on a segment is at least its value at one endpoint and at most its value at one
+endpoint. Each move lowers the number of positive entries by one. Repeating, we reach a point $t'$ with the same sum,
+whose positive entries form a matching, with $G(t')\le G(t)$ (for the minimum) or $\det(I+E(t'))\ge\det(I+E(t))$ (for
+the maximum). Every matching lies in a matching with one position in each of the four columns, and there are
+$5\cdot4\cdot3\cdot2=120$ of these, given by an injective map $\pi$ from columns to rows. So it suffices to prove
+Lemma~\ref{lem:barrier} and \eqref{eq:G} for $t$ supported on $\{(\pi(j),j):j=1,\dots,4\}$, for each of the $120$
+maps $\pi$. On such a support we write $t_j=t_{\pi(j)j}$.
+
+\subsection{Step 7: Bernstein coefficients}
+On a fixed support $\pi$ the polynomials of Lemma~\ref{lem:monomials} are polynomials in $t_1,\dots,t_4$ in which
+each monomial is squarefree. We bound them on simplices with the following elementary fact.
+
+\begin{lemma}\label{lem:bernstein}
+Let $\Delta_n=\{w\in\R^n:w\ge0,\ \sum w_j=1\}$, and for a multi-index $\beta\in\mathbb{Z}_{\ge0}^n$ write
+$|\beta|=\sum\beta_j$, $\beta!=\prod\beta_j!$ and $w^\beta=\prod w_j^{\beta_j}$. Write a homogeneous polynomial of
+degree $N$ as $p(w)=\sum_{|\beta|=N}c_\beta\frac{N!}{\beta!}w^\beta$; the numbers $c_\beta$ are its \emph{Bernstein
+coefficients} (see~\cite{Farouki} for the Bernstein basis and this bound). Then $\min_\beta c_\beta\le p\le\max_\beta c_\beta$ on $\Delta_n$. For a set $A$ of indices with
+$|A|\le N$, the Bernstein coefficients of $\prod_{j\in A}w_j\,(\sum_lw_l)^{N-|A|}$ are
+\[
+c_\beta=\frac{\prod_{j\in A}\beta_j}{N(N-1)\cdots(N-|A|+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+On $\Delta_n$ the numbers $\frac{N!}{\beta!}w^\beta$ are nonnegative and sum to $(\sum w_j)^N=1$, which gives the first
+statement. For the second put $q=|A|$. The multinomial theorem gives
+$(\sum_lw_l)^{N-q}=\sum_{|\beta'|=N-q}\frac{(N-q)!}{\beta'!}w^{\beta'}$. Multiplying by $\prod_{j\in A}w_j$ turns
+$w^{\beta'}$ into $w^\beta$ with $\beta=\beta'+\one_A$, where $\one_A$ is the indicator vector of $A$. So the
+coefficient of $w^\beta$ is $(N-q)!/\beta'!$ if $\beta_j\ge1$ for every $j\in A$, and $0$ otherwise. Then
+$c_\beta=\frac{(N-q)!}{\beta'!}\cdot\frac{\beta!}{N!}=\frac{(N-q)!}{N!}\prod_{j\in A}\beta_j$, which also covers the case
+$\beta_j=0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:barrier}]
+On the support $\pi$ put $t_j=T_0w_j$ with $w\in\Delta_4$. Write $\det(I+E)=\sum_A\kappa_A\prod_{j\in A}t_j$, with the
+sum over subsets $A\subseteq\{1,2,3,4\}$ and rational $\kappa_A$ (the entries of $p_i$ and $a_i$ are rational). Homogenize
+each monomial to degree $N=32$ by the factor $(\sum w_l)^{32-|A|}$. By Lemma~\ref{lem:bernstein} the Bernstein
+coefficients are
+\[
+c_\beta=\sum_A\kappa_AT_0^{|A|}\frac{\prod_{j\in A}\beta_j}{32\cdot31\cdots(33-|A|)},\qquad|\beta|=32,
+\]
+and $48\max_\beta c_\beta$ is computed exactly in rational arithmetic for each of the $120$ supports. Many supports give
+the same table of coefficients; there are $12$ distinct tables. The largest value is $778819/20000$.
+\end{proof}
+
+The degree $32$ is not essential: any degree for which the largest coefficient falls below $38.98$ would do, since
+the Bernstein coefficients approach the true maximum as the degree grows.
+
+\begin{proof}[Proof of \eqref{eq:G}]
+On the support $\pi$ put $t_j=T_0w_j$ for $j=1,\dots,4$ and add a slack variable $w_5\ge0$ with
+$w_1+\dots+w_5=1$, so that $\sum t_j\le T_0$ corresponds to $w\in\Delta_5$. The polynomial $G$ has degree at most $4$;
+homogenize it to degree $N=4$ in $w_1,\dots,w_5$ and compute its Bernstein coefficients with
+Lemma~\ref{lem:bernstein}. Each coefficient is a combination of the entries of $H$ and of $\rho$. Since
+$1/\ell_0=6/\sqrt{3+\eta}$, $1/\ell_j=6/\sqrt{6+\eta}$ for $j=1,2,3$, $1/\ell_4=6/\sqrt{3+4\eta}$, and
+$\rho=\sum_i\ell_i^2/\ell_i$, every coefficient has the form
+\begin{equation}\label{eq:form}
+\frac{\theta_1+\theta_1'\eta}{\sqrt{3+\eta}}+\frac{\theta_2+\theta_2'\eta}{\sqrt{6+\eta}}
++\frac{\theta_3+\theta_3'\eta}{\sqrt{3+4\eta}}
+\end{equation}
+with rational $\theta_l,\theta_l'$, which are computed exactly. They fall into three groups.
+\begin{itemize}
+\item The coefficient at $\beta=4e_5$ is $G(0)=0$.
+\item If $\beta$ has only one nonzero entry $\beta_j$ among $\beta_1,\dots,\beta_4$, only the linear term $t_j$ contributes
+(every other monomial contains a variable $w_l$ with $\beta_l=0$), and the coefficient is
+$\tfrac{999}{1000}\cdot\tfrac{T_0\beta_j}{4}\,m_{\pi(j)j}$. For $(\pi(j),j)=(0,4)$ it is a positive multiple of $f(\eta)$, which is nonnegative on
+$[\eta_*,1]$ by Lemma~\ref{lem:Lstar}.
+\item After removing these, and identical forms, $338$ distinct forms \eqref{eq:form} remain; they include positive
+multiples of the nineteen coefficients $m_\alpha$, $\alpha\ne(0,4)$. Each of them is shown to be positive on
+$[L_1^{-2},1]$ by interval arithmetic: the interval is cut into $6$ slabs, on each slab every square root is
+enclosed by rounding outward, and the lower bound of the form is positive.
+\end{itemize}
+So every Bernstein coefficient is nonnegative, and $G\ge0$ on each support by Lemma~\ref{lem:bernstein}. With Step 6
+this proves \eqref{eq:G}.
+\end{proof}
+
+\subsection{Step 8: the endpoint \texorpdfstring{$L=L_*$}{L = L*}}
+At $L=L_*$ we have $m_{04}=0$, and \eqref{eq:G} gives $J(t)\ge\frac1{1000}\sum_{\alpha\ne(0,4)}m_\alpha t_\alpha$. This is
+positive unless $t$ is supported on the single position $(0,4)$, that is, unless $Y$ is the template with $p_0$ moved
+up its vertical edge to $(-1,-1,-1,-1+t)$ for some $t=t_{04}\in(0,T_0)$. For these simplices we compute directly. Here
+$E=te_4a_0^{\top}$ and $a_0^{\top}e_4=-1/6$, so
+\[
+(I+E)^{-1}=I-\frac{t}{1-t/6}\,e_4a_0^{\top},\qquad b_i=a_i-\mu\,(a_i)_4\,a_0,\qquad \mu=\frac{t}{1-t/6}.
+\]
+The map $t\mapsto\mu$ is increasing on $[0,T_0]$ with $\mu=0$ at $t=0$. As a function of $\mu\ge0$,
+\[
+\Psi(\mu)=\sum_{i=0}^4|a_i-\mu(a_i)_4a_0|_M
+\]
+is convex, being a sum of norms of affine functions of $\mu$. The term $i=4$ is $|a_4+\tfrac\mu3a_0|_M$, and since $a_4$
+and $a_0$ are not parallel it is strictly convex. So $\Psi$ is strictly convex. Its derivative at $\mu=0$ is the
+derivative of $1/r$ along $t_{04}$ at $t=0$, which is $m_{04}=0$ (see after \eqref{eq:m}). A strictly convex function
+with zero derivative at $0$ is larger at every $\mu>0$ than at $0$. Hence $1/r(X)=\Psi(\mu)>\Psi(0)=\rho$ for
+$t>0$, which contradicts $r(X)\ge s_P$. So $t=0$ also at $L=L_*$. This completes the proof of Theorem~\ref{thm:A}.
+\qed
+
+\section{Proof of Theorem~\ref{thm:Aprime}}\label{sec:proofAprime}
+
+In this section we return to physical coordinates for the family $Y_{L,k}$, and use the rescaled coordinates of
+Section~\ref{sec:proofA} only through the coefficients $m_\alpha$.
+
+\subsection{The family \texorpdfstring{$Y_{L,k}$}{Y\_{L,k}}}
+
+Besides the regular tetrahedron $q_0,\dots,q_3$ of Section~\ref{sec:intro} we need the other regular tetrahedron of
+corners of $[-1,1]^3$,
+\[
+\bar q_0=(-1,-1,-1),\qquad \bar q_1=(-1,1,1),\qquad \bar q_2=(1,-1,1),\qquad \bar q_3=(1,1,-1),
+\]
+the corners with an odd number of entries equal to $-1$. The
+first four vertices of $Y_{L,k}$ lie above $\bar q_0,\dots,\bar q_3$, and the fifth lies above the corner $\one_3=(1,1,1)$, where
+$\one_3$ is the all-ones vector of $\R^3$.
+
+\begin{lemma}\label{lem:Ffamily}
+Let $0\le k\le1/6$ and $L\ge1$. The simplex $Y_{L,k}$ of \eqref{eq:Ffamily} lies in $D_L$, and
+$r(Y_{L,k})=1/F(k,\eta)$. Moreover:
+\begin{enumerate}
+\item the formula \eqref{eq:F} defines $F(\cdot,\eta)$ on all of $\R$, and it is strictly convex there;
+\item $F(1/6,\eta)=1/s_P(L)$ and $F_k(1/6,\eta)=-f(\eta)/2$, where $F_k=\partial F/\partial k$;
+\item $F_k(0,\eta)=-\sqrt\eta-\tfrac12\sqrt{3+\eta}-\tfrac32(1+\eta)/\sqrt{3+\eta}<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The height $L-4Lk/\bar k$ of the first vertex decreases from $L$ at $k=0$ to $-L$ at $k=1/6$, so $Y_{L,k}\subset D_L$.
+
+We write down the five barycentric coordinates of $Y_{L,k}$, as functions of a point $(y,z)$ with $y\in\R^3$ and
+$z\in\R$. For the regular tetrahedron $\bar q_0,\dots,\bar q_3$ the barycentric coordinates in $\R^3$ are
+$\lambda_i(y)=\tfrac14(1+\langle \bar q_i,y\rangle)$, since $\langle \bar q_i,\bar q_i\rangle=3$ and $\langle \bar q_i,\bar q_j\rangle=-1$ for
+$i\ne j$. Put $u=(k,k,k)$, $\zeta=\bar k/L$ and
+\[
+\varphi(y,z)=\tfrac12-2k+\langle u,y\rangle-\zeta z,\qquad
+\varphi_i(y,z)=\lambda_i(y)-w_i\,\varphi(y,z)\quad(i=0,1,2,3),
+\]
+with $w_0=-\tfrac12$ and $w_1=w_2=w_3=\tfrac12$; these are the values $w_i=\lambda_i(\one_3)$. A direct substitution
+shows that $\varphi$ is $1$ at $(\one_3,-L)$ and $0$ at the other four vertices: for instance, at the first vertex,
+$\tfrac12-2k-3k-\tfrac{\bar k}{L}(L-4Lk/\bar k)=\tfrac12-5k-\bar k+4k=0$. Since $\lambda_i$ takes the value $\delta_{ij}$
+at $\bar q_j$ and the value $w_i$ at $\one_3$, the function $\varphi_i$ is $1$ at the vertex above $\bar q_i$ and $0$ at the
+others. So $\varphi_0,\dots,\varphi_3,\varphi$ are the barycentric coordinates. Their gradients in $\R^4$ are
+\[
+\nabla\varphi=(u,-\zeta),\qquad \nabla\varphi_i=\bigl(\tfrac14\bar q_i-w_iu,\ w_i\zeta\bigr).
+\]
+With $\zeta^2=\bar k^2\eta$, their lengths are
+\[
+|\nabla\varphi|=\sqrt{3k^2+\bar k^2\eta},\qquad |\nabla\varphi_0|=\bigl|\bigl((\tfrac k2-\tfrac14)\one_3,-\tfrac\zeta2\bigr)\bigr|
+=\tfrac{\bar k}2\sqrt{3+\eta},
+\]
+and, for $j=1,2,3$, since $\tfrac14\bar q_j-\tfrac12u$ has one entry $-\tfrac14-\tfrac k2$ and two entries $\tfrac14-\tfrac k2$,
+\[
+|\nabla\varphi_j|^2=\bigl(\tfrac14+\tfrac k2\bigr)^2+2\bigl(\tfrac14-\tfrac k2\bigr)^2+\tfrac{\zeta^2}4
+=\tfrac14\bigl(3k^2-k+\tfrac34+\bar k^2\eta\bigr).
+\]
+The sum of the five lengths is $F(k,\eta)$, and Lemma~\ref{lem:inradius} gives $r(Y_{L,k})=1/F(k,\eta)$.
+
+(1) Write $3k^2-k+\tfrac34=3(k-\tfrac16)^2+\tfrac23$. The first term of \eqref{eq:F} is the Euclidean length of the
+vector $(\sqrt3\,k,\sqrt\eta\,\bar k)$, the second term $\tfrac{\bar k}2\sqrt{3+\eta}$ is an affine function of $k$, and
+the third term is $\tfrac32$ times the length of $(\sqrt3(k-\tfrac16),\sqrt{2/3},\sqrt\eta\,\bar k)$. Each of these
+vectors is an affine function of $k$, and the length of an affine function of $k$ is convex. The first one is strictly
+convex: its values lie on a line that does not pass through the origin (since $\eta>0$), and the distance from the
+origin to a point moving at constant speed along such a line is strictly convex in time. So $F$ is strictly convex in
+$k$ on $\R$.
+
+(2) At $k=1/6$ we have $\bar k=1/3$ and the three square roots equal $\sqrt{3+4\eta}/6$, $\sqrt{3+\eta}$ and
+$\sqrt{6+\eta}/3$. So $F(1/6,\eta)=\bigl(\sqrt{3+4\eta}+\sqrt{3+\eta}+3\sqrt{6+\eta}\bigr)/6=1/s_P(L)$. Differentiating,
+\[
+F_k=\frac{3k-\bar k\eta}{\sqrt{3k^2+\bar k^2\eta}}-\frac{\sqrt{3+\eta}}2
++\frac34\cdot\frac{6k-1-2\bar k\eta}{\sqrt{3k^2-k+\frac34+\bar k^2\eta}} ,
+\]
+and at $k=1/6$ this is $(3-2\eta)/\sqrt{3+4\eta}-\tfrac12\sqrt{3+\eta}-\tfrac32\eta/\sqrt{6+\eta}=-f(\eta)/2$.
+
+(3) At $k=0$ the square roots are $\sqrt\eta/2$, $\sqrt{3+\eta}$ and $\sqrt{3+\eta}/2$, and the formula for $F_k$
+gives the stated value, which is a sum of negative terms.
+\end{proof}
+
+The derivative in (2) is the same quantity as $m_{04}$ of Lemma~\ref{lem:m04}, seen from the other side: moving the
+vertex $p_0$ up its edge by a small amount corresponds to decreasing $k$ from $1/6$. In rescaled coordinates the height of
+the first vertex of $Y_{L,k}$ is $1-4k/\bar k=-1+t$ with $t=t_{04}=(1-6k)/\bar k$, and $dt/dk=-18$ at $k=1/6$.
+Indeed $-18\,m_{04}=-f/2$.
+
+\begin{corollary}\label{cor:kL}
+For $L>L_*$ the function $k\mapsto F(k,\eta)$ has exactly one minimizer $k_L$ on $[0,1/6]$, and $0<k_L<1/6$. For
+$1\le L\le L_*$ its minimizer on $[0,1/6]$ is $k=1/6$.
+\end{corollary}
+
+\begin{proof}
+For $L>L_*$ we have $\eta<\eta_*$, so $f(\eta)<0$ by Lemma~\ref{lem:Lstar} and $F_k(1/6,\eta)>0$; also $F_k(0,\eta)<0$.
+A strictly convex function whose derivative is negative at $0$ and positive at $1/6$ has exactly one minimizer on
+$[0,1/6]$, and it lies inside. For $L\le L_*$, $F_k(1/6,\eta)=-f(\eta)/2\le0$, and a convex function whose derivative
+at the right end of an interval is at most $0$ is minimized at that end.
+\end{proof}
+
+\subsection{Near the template, only the edge move survives}
+Return to the rescaled simplices of Section~\ref{sec:proofA}. A simplex $Y\subset Q$ whose vertices are close to those
+of the template, vertex $i$ close to $p_i$, is described by the twenty numbers $t_{ij}\ge0$ of Step~2: the $j$-th
+coordinate of its vertex $i$ is $p_{ij}-t_{ij}p_{ij}$. Write
+\[
+\Phi(t,\eta)=\sum_{i=0}^4|b_i(t)|_M ,
+\]
+where $b_i(t)$ are the barycentric gradients of this simplex, so that $\Phi=1/r$ by \eqref{eq:inradiusM}. For $t$ near
+$0$ the gradients are smooth functions of $t$ and none of them vanishes, so $\Phi$ is continuously differentiable near
+$(0,\eta)$, jointly in $t$ and $\eta$. By the remark after \eqref{eq:m}, $\partial\Phi/\partial t_\alpha(0,\eta)=m_\alpha(\eta)$.
+
+\begin{lemma}\label{lem:edgeonly}
+There is $\epsilon>0$ with the following property. Let $|\eta-\eta_*|<\epsilon$, let $t\in[0,\epsilon)^{20}$, and let
+$t'$ be obtained from $t$ by setting every entry except $t_{04}$ to $0$. Then $\Phi(t,\eta)\ge\Phi(t',\eta)$, with
+equality only if $t=t'$.
+\end{lemma}
+
+\begin{proof}
+The nineteen coefficients $m_\alpha(\eta_*)$ with $\alpha\ne(0,4)$ are positive; this is part of the check in Step~7,
+which covers $\eta\in[L_1^{-2},1]$, an interval containing $\eta_*$. By continuity there is $\epsilon>0$ such that
+$\partial\Phi/\partial t_\alpha>0$ for every $\alpha\ne(0,4)$ on the convex set $U=[0,\epsilon)^{20}\times
+(\eta_*-\epsilon,\eta_*+\epsilon)$. The segment from $(t',\eta)$ to $(t,\eta)$ lies in $U$, and along it only the entries
+$t_\alpha$ with $\alpha\ne(0,4)$ change, all of them increasing. So $\Phi(t,\eta)-\Phi(t',\eta)$ is the integral of a
+positive function over the segment when $t\ne t'$.
+\end{proof}
+
+A simplex with parameter $t'$ is the template with $p_0$ moved up its vertical edge, that is, the rescaled
+$Y_{L,k}$ with $t_{04}=(1-6k)/\bar k$.
+
+\subsection{Proof of the theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:Aprime}]
+\emph{Step (a): maximizers just beyond $L_*$ are close to the template.} Let $L_n\downarrow L_*$ and let $X_n$ be a
+maximizer in $D_{L_n}$. Since $D_{L}\subset D_{L'}$ for $L<L'$, the function $L\mapsto\tau_L$ is nondecreasing, so
+$r(X_n)\ge\tau_{L_*}>0$. After passing to a subsequence the vertices of $X_n$ converge to the vertices of a simplex
+$X\subset D_{L_*}$; the inradius is continuous on nondegenerate simplices and the limit is nondegenerate because
+$r(X_n)$ stays away from $0$. Hence $r(X)\ge\tau_{L_*}$, so $X$ is a maximizer in $D_{L_*}$, and by
+Theorem~\ref{thm:A} it is an image of $P_{L_*}$ under $\Gamma$. Applying the inverse element of $\Gamma$ to every $X_n$
+and renumbering the vertices, we may assume that $X_n\to P_{L_*}$ vertex by vertex. The same argument shows that
+$\tau_{L_n}\to\tau_{L_*}$.
+
+\emph{Step (b): the maximizers lie in the family.} For $n$ large, the rescaled simplex of $X_n$ has a parameter
+$t\in[0,\epsilon)^{20}$ and $|\eta_n-\eta_*|<\epsilon$, where $\eta_n=L_n^{-2}$. By Lemma~\ref{lem:edgeonly} the simplex
+with parameter $t'$ has reciprocal inradius at most that of $X_n$, with equality only if $t=t'$. Since $X_n$ is a
+maximizer, $t=t'$, so $X_n=Y_{L_n,k}$ for some $k\in[0,1/6]$ close to $1/6$.
+
+\emph{Step (c): the value of $k$.} By Lemma~\ref{lem:Ffamily}, $1/r(X_n)=F(k,\eta_n)$. Every $Y_{L_n,k'}$ with
+$k'\in[0,1/6]$ lies in $D_{L_n}$, so $k$ minimizes $F(\cdot,\eta_n)$ on $[0,1/6]$, and $k=k_{L_n}$ by
+Corollary~\ref{cor:kL}.
+
+\emph{The existence of $\delta$.} Suppose that no $\delta>0$ has the property that, for all $L\in(L_*,L_*+\delta)$,
+the maximizers in $D_L$ are images of $Y_{L,k_L}$. Then there are $L_n\downarrow L_*$ and maximizers $X_n$ in $D_{L_n}$
+that are not such images. Steps (a)--(c), applied to a subsequence, show that $X_n$ is an image of $Y_{L_n,k_{L_n}}$
+for $n$ large, a contradiction. So $\delta$ exists, and we may take $\delta<L_c-L_*$. For $L$ in this range
+$\tau_L=1/F(k_L,\eta)$.
+
+\emph{Step (d): the number of maximizers.} Let $0<k<1/6$. The first vertex of $Y_{L,k}$ has height strictly between
+$-L$ and $L$, while the other four vertices are corners of $D_L$. An element of $\Gamma$ that maps $Y_{L,k}$ to itself
+therefore fixes the first vertex. Its horizontal part is a signed permutation fixing $(-1,-1,-1)$, so it is a
+permutation of the coordinates. It cannot reverse the vertical coordinate, because that would send the vertex
+$(-1,1,1,L)$ to $(-1,1,1,-L)$, which is not a vertex. The six permutations of the horizontal coordinates do map
+$Y_{L,k}$ to itself: they fix the first and last vertices and permute the other three. So the stabilizer has order $6$
+and $Y_{L,k}$ has $96/6=16$ images.
+
+\emph{Step (e): the expansions.} Put $h=L-L_*$. The minimizer $k_L$ solves $F_k(k,\eta)=0$, and at $(k,L)=(1/6,L_*)$ we
+have $F_k=-f(\eta_*)/2=0$, and $F_{kk}>0$: the other terms of $F$ are convex in $k$, and the first term
+$\sqrt{3k^2+\bar k^2\eta}=\sqrt{(3+\eta)k^2-\eta k+\eta/4}$ has second derivative $3\eta/(4(3k^2+\bar k^2\eta)^{3/2})>0$, as
+the enclosures below also show. By the implicit function theorem $k_L$ extends to a smooth function of $L$ near $L_*$, with
+\[
+k_L=\tfrac16-\frac{F_{kL}}{F_{kk}}\,h+O(h^2),\qquad F_{kL}=\frac{\partial^2F}{\partial k\,\partial L}=f'(\eta_*)\,L_*^{-3},
+\]
+where the last formula comes from $F_k(1/6,\eta)=-f(\eta)/2$ and $d\eta/dL=-2L^{-3}$, and all derivatives of $F$ are
+taken at $(1/6,\eta_*)$. Taylor's formula in $k$ around $1/6$ gives
+\[
+F(k_L,\eta)=F(\tfrac16,\eta)-\frac{F_k(\tfrac16,\eta)^2}{2F_{kk}}+O(h^3)=\frac1{s_P(L)}-\frac{F_{kL}^2}{2F_{kk}}h^2+O(h^3),
+\]
+and taking reciprocals,
+\[
+\tau_L=s_P(L)+c\,h^2+O(h^3),\qquad c=\frac{F_{kL}^2}{2F_{kk}F^2}.
+\]
+The height of the first vertex divided by $L$ is $1-4k/\bar k$, whose derivative in $k$ is $-2/\bar k^2=-18$ at
+$k=1/6$; so it equals $-1+vh+O(h^2)$ with $v=18F_{kL}/F_{kk}$. The script \texttt{check\_global\_bounds.py} evaluates
+$F$, $F_{kk}$ and $F_{kL}$ at $k=1/6$ with $L$ ranging over the interval \eqref{eq:Lstar}, in outward-rounded interval
+arithmetic, and returns
+\[
+0.00843617869\le c\le0.00843617953,\qquad 1.29180892\le v\le1.29180901,
+\]
+which gives the bounds in the theorem. In particular $F_{kL}>0$, so $k_L<1/6$ for $L>L_*$, as it must be.
+
+\emph{Step (f): smoothness of $\tau$.} For $L\le L_*$, $\tau_L=s_P(L)$ by Theorem~\ref{thm:A}, and for
+$L_*<L<L_*+\delta$, $\tau_L=s_P(L)+ch^2+O(h^3)$, where $L\mapsto1/F(k_L,L^{-2})$ is smooth on a neighbourhood of $L_*$.
+So the two one-sided first derivatives of $\tau$ at $L_*$ both equal $s_P'(L_*)$, and the one-sided second derivatives
+differ by $2c>0$.
+\end{proof}
+
+\section{Corner projections}\label{sec:corner}
+
+In this section we prove Theorem~\ref{thm:C}. We work in physical coordinates. A point of $D_L$ is written $(y,z)$ with
+$y\in[-1,1]^3$ and $z\in[-L,L]$, and the horizontal projection is $(y,z)\mapsto y$.
+
+\subsection{Lifting a projection pattern}
+Let $X$ be a corner-projection simplex. Its five vertices project to corners of $[-1,1]^3$, possibly with repetitions.
+
+\begin{lemma}\label{lem:patterns}
+Either the five projections are five distinct corners, or they are four affinely independent corners, one of which is
+used twice.
+\end{lemma}
+
+\begin{proof}
+If one corner were used three times, three vertices of $X$ would lie on one vertical line. If two corners were used twice
+each, or one corner twice and the remaining three projections were affinely dependent, the five vertices would lie in
+a set of the form $A\times\R$ with $A$ a plane of $\R^3$. In each case the vertices would lie in a three-dimensional
+affine subspace of $\R^4$, and $X$ would be degenerate. If the projections are five distinct corners, nothing more is
+needed: no five corners of a cube lie in a plane, since a plane meets the cube's corners in at most four points.
+\end{proof}
+
+In both cases we can choose four of the five vertices whose projections $y_0,\dots,y_3$ are affinely independent, and
+call the projection of the fifth vertex $B$; in the second case $B$ is one of the $y_i$. Let $\lambda_i(y)=\langle a_i,y\rangle
++\lambda_i(0)$ be the barycentric coordinates of the tetrahedron $y_0,\dots,y_3$ in $\R^3$ and $w_i=\lambda_i(B)$, so
+that $\sum_iw_i=1$ and $\sum_iw_iy_i=B$.
+
+\begin{lemma}\label{lem:lift}
+The simplices with vertices $(y_0,z_0),\dots,(y_3,z_3),(B,z_B)$ in $D_L$ correspond, up to the reflection
+$z\mapsto-z$, to the triples $(\upsilon,u,\zeta)\in\R\times\R^3\times(0,\infty)$ for which the set
+\[
+V(u)=\{\langle u,y_0\rangle,\dots,\langle u,y_3\rangle,\ \langle u,B\rangle-1\}
+\]
+satisfies $\upsilon+V(u)\subset[-L\zeta,L\zeta]$; the heights are $z_i=(\upsilon+\langle u,y_i\rangle)/\zeta$ and
+$z_B=(\upsilon+\langle u,B\rangle-1)/\zeta$. For such a simplex,
+\begin{equation}\label{eq:Xi}
+\frac1r=\Xi(u,\zeta),\qquad \Xi(u,\zeta)=|(u,\zeta)|+\sum_{i=0}^3\bigl|(a_i-w_iu,\ w_i\zeta)\bigr| .
+\end{equation}
+Such a $\upsilon$ exists if and only if $W(u)\le2L\zeta$, where $W(u)=\max V(u)-\min V(u)$ is the width of $V(u)$. This width is
+positive for every $u$: for $u=0$ the set is $\{0,-1\}$, and for $u\ne0$ the linear function $\langle u,\cdot\rangle$ is not
+constant on the four affinely independent points $y_0,\dots,y_3$. Consequently
+the smallest reciprocal inradius of a simplex with these projections is
+\[
+\min_{u\in\R^3}\Theta(u),\qquad \Theta(u)=\Xi\bigl(u,W(u)/(2L)\bigr),
+\]
+and $\Theta$ is convex.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi$ be the barycentric coordinate of the vertex above $B$. It is an affine function on $\R^4$ that vanishes
+at the other four vertices and equals $1$ at $(B,z_B)$; write $\varphi(y,z)=\upsilon+\langle u,y\rangle-\zeta z$. If $\zeta=0$,
+then $\varphi$ would vanish at four points $(y_i,z_i)$ whose projections are affinely independent, so $\varphi$ would be
+constant in $y$ and equal to $0$, which is impossible. Reflecting in $z$ if necessary, $\zeta>0$, and the heights are as
+stated. Conversely, given $(\upsilon,u,\zeta)$ with $\zeta>0$, these heights define five points; the interpolated height
+$\sum_iw_iz_i=(\upsilon+\langle u,B\rangle)/\zeta$ differs from $z_B$ by $1/\zeta\ne0$, so the points span $\R^4$. The
+remaining barycentric coordinates are $\varphi_i(y,z)=\lambda_i(y)-w_i\varphi(y,z)$: this function is affine, equals
+$\delta_{ij}$ at $(y_j,z_j)$ because $\varphi$ vanishes there, and equals $w_i-w_i=0$ at $(B,z_B)$. Its gradient is
+$(a_i-w_iu,w_i\zeta)$, and Lemma~\ref{lem:inradius} gives \eqref{eq:Xi}. The heights lie in $[-L,L]$ exactly when
+$\upsilon+V(u)\subset[-L\zeta,L\zeta]$, and a translate of a finite set fits into an interval of length $2L\zeta$ exactly
+when its width is at most $2L\zeta$.
+
+Each term of $\Xi$ is the Euclidean length of a vector that depends linearly on $(u,\zeta)$, so $\Xi$ is jointly convex,
+and each term is nondecreasing in $\zeta\ge0$. Hence for fixed $u$ the best choice is $\zeta=W(u)/(2L)$. The width
+$W$ is convex, being a maximum of linear functions minus a minimum of linear functions. A jointly convex function
+that is nondecreasing in its last variable, composed with a convex function in that variable, is convex; so $\Theta$ is
+convex.
+\end{proof}
+
+\subsection{A corner used twice}
+Let $B=y_0$, so that $w=(1,0,0,0)$, and write $R(y;y_0)$ for the minimum in Lemma~\ref{lem:lift}.
+
+\begin{lemma}\label{lem:repeated}
+$R(y;y_0)=\sqrt{|a_0|^2+\eta}+|a_1|+|a_2|+|a_3|$. The minimum is attained only at $u=a_0/2$, $\zeta=1/(2L)$, and for
+these values $\upsilon$ is unique.
+\end{lemma}
+
+\begin{proof}
+Here $\Xi(u,\zeta)=|(u,\zeta)|+|(a_0-u,\zeta)|+|a_1|+|a_2|+|a_3|$. The set $V(u)$ contains $\langle u,y_0\rangle$ and
+$\langle u,y_0\rangle-1$, so $W(u)\ge1$ and an admissible $\zeta$ satisfies $\zeta\ge1/(2L)$. By the triangle inequality,
+\[
+|(u,\zeta)|+|(a_0-u,\zeta)|\ge|(a_0,2\zeta)|=\sqrt{|a_0|^2+4\zeta^2}\ge\sqrt{|a_0|^2+\eta}.
+\]
+Equality in the first step requires the two vectors to be positive multiples of each other; as their last entries are
+equal, they must be equal, so $u=a_0/2$. Equality in the second step requires $\zeta=1/(2L)$. At $u=a_0/2$ we have
+$\langle u,y_i\rangle=\tfrac12(\lambda_0(y_i)-\lambda_0(0))=\tfrac12(\delta_{0i}-\lambda_0(0))$, so $V(u)$ has largest
+element $\tfrac12(1-\lambda_0(0))$ and smallest element $\tfrac12(-1-\lambda_0(0))$, and $W(u)=1=2L\zeta$. A set of
+width exactly $2L\zeta$ fits into $[-L\zeta,L\zeta]$ in exactly one position, which determines $\upsilon$.
+\end{proof}
+
+For the regular tetrahedron $q_0=(1,1,1)$, $q_1=(1,-1,-1)$, $q_2=(-1,1,-1)$, $q_3=(-1,-1,1)$ the barycentric
+coordinates are $\tfrac14(1+\langle q_i,y\rangle)$, so $|a_i|=\sqrt3/4=\gamma$ for every $i$.
+
+\begin{lemma}\label{lem:split}
+$r(Z_L)=1/S(\eta)$, and $Z_L$ is the unique minimizer in Lemma~\ref{lem:repeated} for the regular tetrahedron
+$q_0,\dots,q_3$ with $q_0$ used twice. The orbit of $Z_L$ under $\Gamma$ has eight elements, and they are exactly the
+minimizers for the two regular tetrahedra of corners, each with any one of its four corners used twice.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:repeated} the minimum is $\sqrt{\gamma^2+\eta}+3\gamma=S(\eta)$, attained at $u=q_0/8$,
+$\zeta=1/(2L)$. Then $V(u)=\{3/8,-1/8,-1/8,-1/8,-5/8\}$, which fits into $[-\tfrac1{2},\tfrac12]$ with $\upsilon=1/8$, and the
+heights $(\upsilon+\langle u,y_i\rangle)/\zeta$ and $(\upsilon+\langle u,B\rangle-1)/\zeta$ are $L,0,0,0$ and $-L$. This is $Z_L$.
+The stabilizer of $Z_L$ in $\Gamma$ consists of the six permutations of the horizontal coordinates, which fix $q_0$ and
+permute $q_1,q_2,q_3$, and these composed with the vertical reflection, which exchanges $(q_0,L)$ and $(q_0,-L)$; so the
+orbit has $96/12=8$ elements. On the other hand there are two regular tetrahedra of corners and four choices of the
+repeated corner, and each choice has exactly one minimizer up to the vertical reflection, which maps that minimizer to
+itself. The orbit of $Z_L$ consists of minimizers, so the two sets of eight coincide.
+\end{proof}
+
+\begin{lemma}\label{lem:nonregular}
+If $y_0,\dots,y_3$ are affinely independent corners that do not form a regular tetrahedron, then
+$R(y;y_0)\ge S(\eta)+\tfrac15$ for every $\eta\in(0,1]$.
+\end{lemma}
+
+\begin{proof}
+If $|a_0|\ge\gamma$ then $\sqrt{|a_0|^2+\eta}\ge\sqrt{\gamma^2+\eta}$ and
+$R-S\ge|a_1|+|a_2|+|a_3|-3\gamma$. If $|a_0|<\gamma$, then
+$\sqrt{\gamma^2+\eta}-\sqrt{|a_0|^2+\eta}\le\gamma-|a_0|$, because $x\mapsto\sqrt{x^2+\eta}$ has derivative at most $1$,
+and $R-S\ge|a_0|+|a_1|+|a_2|+|a_3|-4\gamma$. In both cases $R-S$ is at least
+$\min\bigl(\sum_{i\ge1}|a_i|-3\gamma,\ \sum_{i\ge0}|a_i|-4\gamma\bigr)$, a number that depends only on the four corners
+and the choice of $y_0$. There are $58$ affinely independent sets of four corners: $70$ sets of four, less the $6$
+faces and the $6$ rectangles through two opposite edges. The two regular tetrahedra are excluded. For each of the
+remaining $56$ sets and
+each choice of $y_0$, the script \texttt{check\_repeated\_site.py} computes the $a_i$ exactly in rational arithmetic and
+bounds the minimum above from below in interval arithmetic; the smallest value is $0.2009\ldots>1/5$. For comparison,
+$4\gamma=1.7320\ldots$, while the sums $\sum_i|a_i|$ of the non-regular sets are $2.3660\ldots$, $2.4142\ldots$ and
+$2.7802\ldots$.
+\end{proof}
+
+\subsection{Five distinct corners}
+The group of signed permutations of $\R^3$ acts on the $56$ five-element sets of corners with three orbits. The
+complement of such a set has three corners, and the orbit is determined by the shape of this triangle: two edges of
+a face meeting at a right angle ($24$ sets), an edge, a face diagonal and a space diagonal ($24$ sets), or three face
+diagonals ($8$ sets). In the last case the five corners are a regular tetrahedron together with the corner opposite one
+of its vertices; the projections of $P_L$ and of $Y_{L,k}$ are of this kind.
+
+\begin{lemma}\label{lem:dual}
+If the five projections are distinct and belong to one of the two orbits with $24$ elements, then $1/r(X)\ge211/100$.
+\end{lemma}
+
+\begin{proof}
+For any vectors $d_0,\dots,d_3\in\R^3$ with $|d_i|\le1$ and $|\sum_iw_id_i|\le1$, the Cauchy--Schwarz inequality applied
+to each term of \eqref{eq:Xi}, against the unit-or-shorter vectors $(\sum_iw_id_i,0)$ and $(d_i,0)$, gives
+\[
+\Xi(u,\zeta)\ge\Bigl\langle u,\sum_iw_id_i\Bigr\rangle+\sum_i\bigl(\langle a_i,d_i\rangle-w_i\langle u,d_i\rangle\bigr)
+=\sum_i\langle a_i,d_i\rangle ,
+\]
+for every $u$ and $\zeta$. It suffices to give one representative of each orbit and one choice of the $d_i$. Number the
+corners by reading the binary digits of $0,\dots,7$ as coordinates, with $0$ standing for $-1$; so corner $0$ is
+$(-1,-1,-1)$, corner $3$ is $(-1,1,1)$, corner $6$ is $(1,1,-1)$ and so on. The table lists the base $y_0,\dots,y_3$, the
+fifth corner $B$, the weights $w$, the vectors $100\,d_i$ and the resulting bound; the gradients $a_i$ are
+$\tfrac12(-1,-1,-1),\tfrac12e_3,\tfrac12e_2,\tfrac12e_1$ in the first case and
+$\tfrac12(0,-1,-1),\tfrac12(-1,0,1),\tfrac12e_2,\tfrac12e_1$ in the second.
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+base & $B$ & $w$ & $100\,d_0,\dots,100\,d_3$ & $\sum\langle a_i,d_i\rangle$\\
+\midrule
+$0,1,2,4$ & $3$ & $(-1,1,1,0)$ & $(-71,-49,-49),\ (-23,-58,77),\ (-23,77,-58),\ (99,0,0)$ & $211/100$\\
+$0,1,2,5$ & $6$ & $(0,-1,1,1)$ & $(0,-70,-70),\ (-51,19,83),\ (-51,83,19),\ (88,-32,32)$ & $89/40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The conditions $|d_i|\le1$ and $|\sum_iw_id_i|\le1$ and the two sums are checked in exact arithmetic by
+\texttt{check\_transition.py}. Since the inradius is invariant under $\Gamma$ and the lower bound holds for every
+simplex with the given projections, it holds on the whole orbit.
+\end{proof}
+
+\begin{lemma}\label{lem:eightorbit}
+If the five projections are distinct and belong to the orbit with $8$ elements, then $1/r(X)\ge\min_{0\le k\le1/6}F(k,\eta)$,
+and the minimum is attained by an image of $Y_{L,k}$.
+\end{lemma}
+
+\begin{proof}
+By symmetry we may take the base $\bar q_0,\dots,\bar q_3$ of Section~\ref{sec:proofAprime} and $B=\one_3$, so that
+$a_i=\bar q_i/4$ and $w=(-\tfrac12,\tfrac12,\tfrac12,\tfrac12)$. The six permutations of the coordinates fix $\bar q_0$ and $\one_3$
+and permute $\bar q_1,\bar q_2,\bar q_3$, so they preserve $\Theta$. Since $\Theta$ is convex, the average of the six permuted copies of a
+minimizer is again a minimizer, and it has the form $u=(k,k,k)$. Put $G(k)=\Theta(k,k,k)$.
+
+The set $V(k,k,k)$ is $\{-3k,k,k,k,3k-1\}$, so its width is $1-6k$ for $k\le0$, $1-2k$ for $0\le k\le1/6$ and $4k$ for
+$1/6\le k\le1/2$, and $6k-1$ for $k\ge1/2$. On $[0,1/6]$ the optimal $\zeta$ is $(1-2k)/(2L)=\bar k/L$, which is the
+value used in the proof of Lemma~\ref{lem:Ffamily}; so $G=F(\cdot,\eta)$ there, and the minimizing simplex is
+$Y_{L,k}$. The function $G$ is convex on $\R$, as a restriction of $\Theta$. Its right derivative at $0$ is
+$F_k(0,\eta)<0$ (Lemma~\ref{lem:Ffamily}), so $G(k)>G(0)$ for $k<0$. On $[1/6,1/2]$ we have $\zeta=2k/L$, and a computation
+like the one in Lemma~\ref{lem:Ffamily} gives the right derivative at $1/6$,
+\[
+G'(\tfrac16+)=\sqrt{3+4\eta}+\frac{\eta-\frac32}{\sqrt{3+\eta}}+\frac{3\eta}{\sqrt{6+\eta}} .
+\]
+The middle term is increasing in $\eta$, so it is at least $-\tfrac32/\sqrt3=-\tfrac{\sqrt3}2$, and
+$G'(\tfrac16+)\ge\sqrt3-\tfrac{\sqrt3}2>0$. So $G(k)>G(1/6)$ for $k>1/6$, and $\min_\R G=\min_{[0,1/6]}F(\cdot,\eta)$.
+\end{proof}
+
+\subsection{The crossing}
+Put $\mathcal{D}(\eta)=\min_{0\le k\le1/6}F(k,\eta)-S(\eta)$, and as before $\eta=L^{-2}$.
+
+\begin{lemma}\label{lem:crossing}
+$\mathcal{D}<0$ for $1\le L<L_c$ and $\mathcal{D}>0$ for $L>L_c$, where $L_c$ is a single number in $(4.366674354,\,4.366674356)$.
+\end{lemma}
+
+\begin{proof}
+Both $F(k,\eta)$, for each $k$, and $S(\eta)$ are increasing in $\eta$, so both $\min_kF$ and $S$ are nonincreasing in $L$.
+Hence on an interval $[L',L'']$ we have $\mathcal{D}<0$ throughout as soon as $\min_kF(k,L'^{-2})<S(L''^{-2})$, and $\mathcal{D}>0$
+throughout as soon as $\min_kF(k,L''^{-2})>S(L'^{-2})$. To bound $\min_kF$ at one value of $\eta$ from both sides, the
+script finds by bisection a point $\hat k$ where $F_k$ changes sign within the precision used; then
+$F(\hat k,\eta)$ is an upper bound, and, by convexity, $F(\hat k,\eta)+\min\{F_k(\hat k,\eta)(-\hat k),\,F_k(\hat k,\eta)
+(\tfrac16-\hat k)\}$ is a lower bound. With these bounds, \texttt{check\_transition.py} covers $[1,4.25]$ by $15$
+intervals on which $\mathcal{D}<0$ and $[4.5,40]$ by $17$ intervals on which $\mathcal{D}>0$.
+
+On the strip $4.25\le L\le4.5$, interval evaluation gives $F_k(0.08,\eta)<0<F_k(0.095,\eta)$, so by convexity the
+minimizer $k(\eta)$ lies in $[0.08,0.095]$. Interval evaluation over $k\in[0.08,0.095]$ and $\eta$ in the strip also gives
+\[
+\frac{\partial F}{\partial\eta}(k,\eta)-S'(\eta)<-0.26 .
+\]
+If $\eta_1<\eta_2$ are in the strip, then
+$\mathcal{D}(\eta_2)-\mathcal{D}(\eta_1)\le F(k(\eta_1),\eta_2)-F(k(\eta_1),\eta_1)-S(\eta_2)+S(\eta_1)$, which is the integral of
+$\partial F/\partial\eta(k(\eta_1),\cdot)-S'$ over $[\eta_1,\eta_2]$ and hence negative. So $\mathcal{D}$ is strictly
+decreasing in $\eta$, that is, strictly increasing in $L$, on the strip, and it has exactly one zero there. The sign of
+$\mathcal{D}$ at $L=4.366674354$ and at $L=4.366674356$ is checked in the same way.
+
+It remains to treat $L\ge40$, that is $\eta\le1/1600$. Since $S(\eta)-\sqrt3=\sqrt{\gamma^2+\eta}-\gamma\le\eta/(2\gamma)$, it
+suffices to show $F(k,\eta)-\sqrt3>\eta/(2\gamma)$ for $0\le k\le1/6$. Drop $\eta$ from the second and third terms of $F$,
+which only decreases them. The third term becomes $\tfrac32\sqrt p$ with $p=3k^2-k+\tfrac34\le\tfrac34$ on $[0,1/6]$, and
+$(\tfrac32\sqrt p)''=3p^{-3/2}\ge3(\tfrac34)^{-3/2}>4$, because $(\sqrt p)''=(12p-p'^2)/(4p^{3/2})=2/p^{3/2}$. Taylor's
+formula at $k=0$ with this bound gives $\tfrac32\sqrt p\ge\tfrac{3\sqrt3}4-\tfrac{\sqrt3}2k+2k^2$, and so
+\[
+F(k,\eta)-\sqrt3\ge2k^2+\sqrt{3k^2+\bar k^2\eta}-\sqrt3\,k .
+\]
+If $k\ge\sqrt\eta$, the right side is at least $2\eta>\eta/(2\gamma)$. If $k<\sqrt\eta$, then, using $\bar k\ge\tfrac13$ and
+$\bar k\le\tfrac12$,
+\[
+\sqrt{3k^2+\bar k^2\eta}-\sqrt3k=\frac{\bar k^2\eta}{\sqrt{3k^2+\bar k^2\eta}+\sqrt3k}
+\ge\frac{\eta/9}{\sqrt\eta\,\bigl(\sqrt{13/4}+\sqrt3\bigr)}=\frac{\sqrt\eta}{9\bigl(\sqrt{13/4}+\sqrt3\bigr)},
+\]
+which exceeds $\eta/(2\gamma)$ as soon as $L=\eta^{-1/2}>9(\sqrt{13/4}+\sqrt3)/(2\gamma)\approx36.74$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:C} and Corollary~\ref{cor:lower}}
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+By compactness of the set of admissible heights, a best corner-projection simplex exists. By Lemma~\ref{lem:patterns}
+its projections are of one of the two kinds. If a corner is used twice, Lemmas~\ref{lem:split} and~\ref{lem:nonregular}
+show $1/r\ge S(\eta)$, with equality exactly for the eight images of $Z_L$. If the five projections are distinct,
+Lemmas~\ref{lem:dual} and~\ref{lem:eightorbit} show $1/r\ge\min\{211/100,\ \min_kF(k,\eta)\}=\min_kF(k,\eta)$, the last
+equality because $\min_kF(k,\eta)\le F(1/6,\eta)=1/s_P(L)\le1/s_P(1)=(1+2\sqrt7)/3<2.1$; and the value $\min_kF$ is
+attained. Hence the largest inradius is $1/\min\{S,\min_kF\}=\sigma_L$, and the statement about $L_c$ is
+Lemma~\ref{lem:crossing}.
+\end{proof}
+
+For $L>L_c$ the argument shows more: every simplex of the second kind and every non-regular simplex of the first kind has
+$1/r>S(\eta)$, so the best corner-projection simplices are exactly the eight images of $Z_L$. We use this in
+Section~\ref{sec:proofB}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:lower}]
+Corner-projection simplices are simplices in $D_L$, so $\tau_L\ge\sigma_L$. For $1\le L\le L_*$, Corollary~\ref{cor:kL}
+gives $\min_kF=F(1/6,\eta)=1/s_P(L)$, and $L_*<L_c$, so $\sigma_L=s_P(L)=\tau_L$ by Theorem~\ref{thm:A}. For
+$L_*<L<L_*+\delta$, with $\delta<L_c-L_*$, Theorem~\ref{thm:Aprime} gives $\tau_L=1/F(k_L,\eta)=\sigma_L$. For $L\ge10$,
+Theorem~\ref{thm:B} gives $\tau_L=1/S(\eta)=\sigma_L$. Finally $\tau_L$ is nondecreasing in $L$, so $\tau_L\le\tau_{10}$
+for $L\le10$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:proofB}
+
+Let $L\ge10$ and put $e=1/L\le1/10$. Let $X$ be a maximizer in $D_L$; it exists by compactness. We show that every
+horizontal coordinate of every vertex of $X$ is $\pm1$. Then $X$ is a corner-projection simplex, and since
+$10>L_c$, the remark after the proof of Theorem~\ref{thm:C} shows that $X$ is one of the eight images of $Z_L$ and
+$\tau_L=1/S(\eta)$.
+
+\subsection{Notation}
+Write the vertices of $X$ as $(y_i,Lz_i)$ with $y_i\in[-1,1]^3$ and $z_i\in[-1,1]$, $i=0,\dots,4$. Write the physical
+barycentric gradients as
+\[
+v_i=(h_i,\ e\,\xi_i),\qquad h_i\in\R^3,\ \xi_i\in\R,
+\]
+so that $(h_i,\xi_i)$ is the gradient of the same barycentric coordinate in the variables $(y,z)$. Put
+$\nu_i=|v_i|$ and $\psi_i=|h_i|$, and write $\|h\|_1$ for the sum of the absolute values of the entries of $h$. Then
+$1/r(X)=\sum_i\nu_i$ by Lemma~\ref{lem:inradius}, and $\nu_i^2=\psi_i^2+e^2\xi_i^2$. Finally put
+\[
+\chi=\sqrt{\gamma^2+e^2}-\gamma=S(e^2)-\sqrt3,\qquad C=\frac1{2\gamma}=\frac2{\sqrt3},
+\]
+so that $\chi=e^2/(\sqrt{\gamma^2+e^2}+\gamma)\le Ce^2$.
+
+\subsection{Each horizontal gradient points almost along a diagonal}
+Barycentric coordinates reproduce affine functions: $\sum_i\lambda_i(x)\,x_i=x$ for every $x$, where $x_i$ are the
+vertices. Differentiating, $\sum_ix_iv_i^{\top}$ is the identity matrix of $\R^4$, and its first three rows give
+\begin{equation}\label{eq:reprod}
+\sum_iy_iv_i^{\top}=[I_3\mid0],\qquad\text{so}\qquad\sum_i\langle y_i,h_i\rangle=3 .
+\end{equation}
+Since $\langle y_i,h_i\rangle\le\|h_i\|_1\le\sqrt3\,\psi_i\le\sqrt3\,\nu_i$, every number
+$\nu_i-\langle y_i,h_i\rangle/\sqrt3$ is nonnegative. Their sum is $\sum_i\nu_i-\sqrt3$. The simplex $Z_L$ lies in
+$D_L$, so the maximizer has $\sum_i\nu_i\le S(e^2)=\sqrt3+\chi$, and therefore
+\begin{equation}\label{eq:slack}
+0\le\nu_i-\frac{\langle y_i,h_i\rangle}{\sqrt3}\le\chi,\qquad \sum_i\Bigl(\nu_i-\frac{\langle y_i,h_i\rangle}{\sqrt3}\Bigr)\le\chi .
+\end{equation}
+In particular $\nu_i-\psi_i\le\chi$, and $\nu_i-\|h_i\|_1/\sqrt3\le\chi$.
+
+\emph{A lower bound for $\psi_i$.} From $e^2\xi_i^2=(\nu_i-\psi_i)(\nu_i+\psi_i)\le\chi(2\psi_i+\chi)$ and
+$\chi\le Ce^2$ we get $\xi_i^2\le C(2\psi_i+\chi)$. The coordinate $\lambda_i$ is $1$ at vertex $i$ and $0$ at any other
+vertex $j$, and the two vertices differ by at most $2$ in each normalized coordinate, so
+$1=\langle h_i,y_i-y_j\rangle+\xi_i(z_i-z_j)\le2\|h_i\|_1+2|\xi_i|$. Hence
+\begin{equation}\label{eq:half}
+\tfrac12\le\|h_i\|_1+|\xi_i|\le\sqrt3\,\psi_i+\sqrt{C(2\psi_i+\chi)} .
+\end{equation}
+If $\psi_i\le0.06$, the right side would be at most $0.06\sqrt3+\sqrt{C(0.12+C/100)}<0.4937<\tfrac12$. So
+$\psi_i>0.06$, and then
+\[
+\frac{|\xi_i|}{\psi_i}\le\sqrt{C\Bigl(\frac2{\psi_i}+\frac{\chi}{\psi_i^2}\Bigr)}<\sqrt{C\Bigl(\frac{2}{0.06}+\frac{C}{100\cdot0.06^2}\Bigr)}<6.50 .
+\]
+
+\emph{The direction of $h_i$.} Put $\vartheta_i=\|h_i\|_1/(\sqrt3\,\psi_i)\in(0,1]$. We claim
+\begin{equation}\label{eq:theta}
+\vartheta_i\ge\frac{\sqrt{1-(2\chi/e)^2}}{1+2\sqrt3\,\chi}\ge\frac{\sqrt{1-(2C/10)^2}}{1+2\sqrt3\,C/100}>0.9355 .
+\end{equation}
+Suppose the first inequality fails. Then the plane vector $\bigl((1+2\sqrt3\chi)\vartheta_i,\ 2\chi/e\bigr)$ has length
+less than $1$, so its inner product with $(\psi_i,e|\xi_i|)$, a vector of length $\nu_i$, is less than $\nu_i$. But the
+inner product equals
+\[
+\vartheta_i\psi_i+2\chi\bigl(\sqrt3\,\vartheta_i\psi_i+|\xi_i|\bigr)=\vartheta_i\psi_i+2\chi\bigl(\|h_i\|_1+|\xi_i|\bigr)
+\ge\vartheta_i\psi_i+\chi
+\]
+by \eqref{eq:half}, so $\nu_i>\vartheta_i\psi_i+\chi=\|h_i\|_1/\sqrt3+\chi$, contradicting \eqref{eq:slack}. The second
+inequality uses $\chi\le Ce^2$ and $e\le1/10$; the right side increases as $e$ decreases.
+
+\emph{Every entry of $h_i$ is large.} Let $n$ be the unit vector $(|h_{i1}|,|h_{i2}|,|h_{i3}|)/\psi_i$ and
+$o=\one_3/\sqrt3$. Then $\langle n,o\rangle=\vartheta_i$, and $n=\vartheta_io+n'$ with $n'\perp o$ and
+$|n'|=\sqrt{1-\vartheta_i^2}$. For each $j$, the vector $e_j-o/\sqrt3$ is the part of $e_j$ orthogonal to $o$ and has
+length $\sqrt{2/3}$, so
+\[
+n_j=\frac{\vartheta_i}{\sqrt3}+\Bigl\langle n',e_j-\frac{o}{\sqrt3}\Bigr\rangle\ge\frac{\vartheta_i-\sqrt{2(1-\vartheta_i^2)}}{\sqrt3}.
+\]
+With \eqref{eq:theta},
+\begin{equation}\label{eq:entry}
+\min_j\frac{|h_{ij}|}{\sqrt3\,\psi_i}\ge\frac{\vartheta_i-\sqrt{2(1-\vartheta_i^2)}}3>0.145 .
+\end{equation}
+
+\subsection{The gradient of the reciprocal inradius}
+Put $K=\sum_iv_iv_i^{\top}/\nu_i$, a symmetric positive semidefinite $4\times4$ matrix, and let $K_h$ be its first three
+rows and $K_{hh}$ its upper left $3\times3$ block.
+
+\begin{lemma}\label{lem:Kh}
+For every $x\in\R^4$, with $\beta=\sqrt{2\chi}$,
+\[
+\Bigl|K_hx-\frac{[I_3\mid0]\,x}{\sqrt3}\Bigr|\le\beta\sqrt{x^{\top}Kx}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:reprod}, the left side is $\bigl|\sum_i(h_i/\nu_i-y_i/\sqrt3)\langle v_i,x\rangle\bigr|$. By the
+Cauchy--Schwarz inequality with weights $\nu_i$, it is at most
+$\bigl(\sum_i\nu_i|h_i/\nu_i-y_i/\sqrt3|^2\bigr)^{1/2}\bigl(\sum_i\langle v_i,x\rangle^2/\nu_i\bigr)^{1/2}$, and the
+second factor is $\sqrt{x^{\top}Kx}$. In the first factor,
+$\nu_i|h_i/\nu_i-y_i/\sqrt3|^2=\psi_i^2/\nu_i-2\langle h_i,y_i\rangle/\sqrt3+\nu_i|y_i|^2/3\le2\bigl(\nu_i-\langle
+y_i,h_i\rangle/\sqrt3\bigr)$, since $\psi_i\le\nu_i$ and $|y_i|^2\le3$. Summing and using \eqref{eq:slack} gives at
+most $2\chi=\beta^2$.
+\end{proof}
+
+Let $\Lambda$ be the largest eigenvalue of $K_{hh}$, with unit eigenvector $x_h\in\R^3$. Lemma~\ref{lem:Kh} with
+$x=(x_h,0)$ gives $|\Lambda-1/\sqrt3|\le\beta\sqrt\Lambda$, so
+$\sqrt\Lambda\le\tfrac12\bigl(\beta+\sqrt{\beta^2+4/\sqrt3}\bigr)$. Also
+\[
+K_{44}=\sum_i\frac{e^2\xi_i^2}{\nu_i}=\sum_i\frac{(\nu_i-\psi_i)(\nu_i+\psi_i)}{\nu_i}\le2\sum_i(\nu_i-\psi_i)\le2\chi=\beta^2 .
+\]
+For $x=v_i$, the triangle inequality for the seminorm $x\mapsto\sqrt{x^{\top}Kx}$ gives
+$\sqrt{v_i^{\top}Kv_i}\le\sqrt\Lambda\,\psi_i+\beta e|\xi_i|$, and so Lemma~\ref{lem:Kh} yields
+\begin{equation}\label{eq:graderr}
+\frac{|K_hv_i-h_i/\sqrt3|}{\psi_i}\le\beta\Bigl(\sqrt\Lambda+\beta e\frac{|\xi_i|}{\psi_i}\Bigr).
+\end{equation}
+With $e\le1/10$ we have $\beta\le\sqrt{2C}/10<0.152$, $\sqrt\Lambda<0.840$ and $e|\xi_i|/\psi_i<0.65$, and the right side
+of \eqref{eq:graderr} is less than $0.143$. All these constants are checked in outward-rounded interval arithmetic by
+\texttt{check\_global\_bounds.py}.
+
+\begin{lemma}\label{lem:firstvar}
+Moving the vertex $x_i$ of a simplex to $x_i+w$ changes the barycentric gradients by $v_l\mapsto v_l-\langle
+v_l,w\rangle v_i+O(|w|^2)$. Hence the gradient of $1/r=\sum_l|v_l|$ with respect to the position of $x_i$ is $-Kv_i$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_l$ be the barycentric coordinates and put $\lambda'_l=\lambda_l-\lambda_i\langle v_l,w\rangle$. Then
+$\sum_l\lambda'_l=1$ because $\sum_lv_l=0$, and, using $\sum_lx_lv_l^{\top}=I$,
+\[
+\sum_{l}\lambda'_lx_l+\lambda'_iw=x-\lambda_i w+\lambda_iw+O(|w|^2)=x+O(|w|^2).
+\]
+So $\lambda'_l$ are the barycentric coordinates of the moved simplex up to $O(|w|^2)$, and their gradients are
+$v_l-\langle v_l,w\rangle v_i$. The derivative of $\sum_l|v_l|$ is then
+$-\sum_l\langle v_l,w\rangle\langle v_l,v_i\rangle/\nu_l=-w^{\top}Kv_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+By Lemma~\ref{lem:firstvar} the partial derivative of $1/r$ with respect to the $j$-th horizontal coordinate of $x_i$
+is $-(K_hv_i)_j$. By \eqref{eq:graderr}, $|(K_hv_i)_j-h_{ij}/\sqrt3|<0.143\,\psi_i$, and by \eqref{eq:entry},
+$|h_{ij}|/\sqrt3>0.145\,\psi_i$. So $(K_hv_i)_j\ne0$, with the sign of $h_{ij}$. If the coordinate $y_{ij}$ were
+strictly between $-1$ and $1$, moving it slightly in the direction of the sign of $h_{ij}$ would keep the simplex in
+$D_L$ and decrease $1/r$, which is impossible at a maximizer. So $y_{ij}=\pm1$ for all $i$ and $j$, and the theorem
+follows as explained at the start of this section.
+\end{proof}
+
+The proof shows a little more: at a maximizer, vertex $i$ sits at the corner whose signs are those of $h_i$, the
+horizontal part of the gradient of its own barycentric coordinate. The constant $10$ enters only through the bounds
+$e\le1/10$ and $\chi\le C/100$; the same argument works for every $L\ge L_c$ for which the bound in \eqref{eq:graderr}
+stays below the bound in \eqref{eq:entry}.
+
+\section{Numerical evidence for the middle range}\label{sec:numerics}
+
+\begin{remark}\label{rem:numerics}
+For each $L$ in $\{1,1.3,1.6,1.72,1.75,2,3,4,4.5,6,10,12,20\}$ we minimized $\sum_i|v_i|$ over the twenty vertex
+coordinates of a simplex in $D_L$ with a bounded quasi-Newton method (L-BFGS-B), started from 400 random simplices.
+For $L\le1.72$ the largest inradius found equals $s_P(L)$, and for $L\ge4.5$ it equals $1/S(\eta)$, both to within
+$2\cdot10^{-14}$. For every $L$ up to $10$ it agrees with $\sigma_L$ to within $10^{-9}$; the comparison with $\sigma_L$ is
+limited by the accuracy of the numerical minimization of $F(\cdot,\eta)$, not by the search. In the middle range
+$L\in\{1.75,2,3,4\}$ the value found exceeds $s_P(L)$ by up to $8.4\cdot10^{-3}$ and agrees with $1/\min_kF(k,\eta)$.
+This is evidence that $\tau_L=\sigma_L$ in the middle range, not a proof; the script is \texttt{random\_search.py}.
+\end{remark}
+
+\section{Computer checks}\label{sec:code}
+All scripts are in the folder \texttt{code} of the repository and use only the Python standard library, except
+\texttt{random\_search.py}, which uses NumPy and SciPy. Numbers enter the rigorous checks as exact fractions;
+square roots and quotients are enclosed by integer intervals with scale $10^{20}$, rounded outward
+(\texttt{enclosures.py}). The outputs are in the same folder.
+\begin{itemize}
+\item \texttt{check\_short\_boxes.py}: the corner determinants (Lemma~\ref{lem:volume} and Step~2), the bound $g>38.98$
+of Step~1, the barrier of Step~4 with $T_0=77/50$, the twelve determinant tables of Step~6, the largest Bernstein
+coefficient $38.94095<38.97$ of Step~7, and the positivity of the $338$ linear forms of Step~7, among them the nineteen
+coefficients $m_\alpha$, on six slabs of $\eta\in[L_1^{-2},1]$.
+\item \texttt{check\_transition.py}: the bracket \eqref{eq:Lstar}, the orbit census and the two dual certificates of
+Lemma~\ref{lem:dual}, and the comparison of Lemma~\ref{lem:crossing} (slabs, strip and the bracket for $L_c$).
+\item \texttt{check\_repeated\_site.py}: the bound of Lemma~\ref{lem:nonregular} over all non-regular bases, and the
+numerical constants in the case $L\ge40$ of Lemma~\ref{lem:crossing}.
+\item \texttt{check\_global\_bounds.py}: the constants of Section~\ref{sec:proofB} and the enclosures of $c$ and $v$ in
+Theorem~\ref{thm:Aprime}.
+\item \texttt{random\_search.py}: the experiment of Remark~\ref{rem:numerics}; it is not used in any proof.
+\end{itemize}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 one Codex agent (OpenAI) proposed Theorems~\ref{thm:A}, \ref{thm:Aprime}, \ref{thm:B}
+and~\ref{thm:C} with proof sketches, and wrote computer checks for them. One Claude Opus~5.5 agent (Anthropic),
+working in Claude Code, checked the arguments and the scripts, wrote the proofs of Lemmas~\ref{lem:Ffamily},
+\ref{lem:repeated}, \ref{lem:nonregular} and~\ref{lem:eightorbit} and of the case $L\ge40$ of
+Lemma~\ref{lem:crossing}, and wrote the paper. A second, independent Claude Opus~5.5 session then read the manuscript
+as a referee and evaluated the constants of Theorem~\ref{thm:Aprime} separately; the first agent revised the paper in
+response. The only computations are the scripts of Section~\ref{sec:code}; no formal proof assistant was used. The author directed
+the work and is responsible for its content and dissemination. The proof of Theorem~\ref{thm:A} follows the method
+of~\cite{FourCube}, the Bernstein bounds of Step~7 are those described in~\cite{Farouki}, and the case of a triangle in a
+square, which started this line of problems, is due to Abi-Khuzam and Barbara~\cite{AbiKhuzamBarbara}. The related extremal problems for simplices, cubes and balls
+are those studied by Nevskii~\cite{NevskiiHomothety,NevskiiBall,NevskiiSurvey}.
+
+\section*{Code and data availability}
+No data were used. The scripts listed in Section~\ref{sec:code}, with their outputs, are in the folder \texttt{code} of
+the repository that holds this paper.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{@{}p{0.2\textwidth}p{0.58\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in\\
+\midrule
+\endhead
+$D_L$ & the box $[-1,1]^3\times[-L,L]$ & \S\ref{sec:intro}\\
+$r(X)$, $\tau_L$ & inradius of $X$; largest inradius in $D_L$ & \S\ref{sec:intro}\\
+$\eta$, $\gamma$ & $L^{-2}$ and $\sqrt3/4$ & \S\ref{sec:intro}\\
+$\Gamma$ & symmetry group of $D_L$, order $96$ & \S\ref{sec:intro}\\
+$\one$, $\one_3$, $e_j$ & all-ones vectors of $\R^4$ and $\R^3$; standard basis vectors & \S\ref{sec:intro},
+\S\ref{sec:proofAprime}\\
+$P_L$, $p_i$ & the stretched simplex and its vertices & \eqref{eq:template}\\
+$s_P(L)$, $f$, $\eta_*$, $L_*$ & inradius of $P_L$; the function \eqref{eq:f}; its zero; $\eta_*^{-1/2}$ & \eqref{eq:sP}--\eqref{eq:Lstar}\\
+$F$, $k$, $\bar k$ & reciprocal inradius of $Y_{L,k}$; the family parameter; $\tfrac12-k$ & \eqref{eq:F}\\
+$Y_{L,k}$, $k_L$ & simplex with the first vertex moved; minimizer of $F(\cdot,\eta)$ & \eqref{eq:Ffamily}, Cor.~\ref{cor:kL}\\
+$Z_L$, $S$ & split tetrahedron; its reciprocal inradius & \eqref{eq:split}, \eqref{eq:S}\\
+$q_i$, $\bar q_i$ & the two regular tetrahedra of corners of $[-1,1]^3$ & \S\ref{sec:intro}, \S\ref{sec:proofAprime}\\
+$\sigma_L$, $L_c$ & best corner-projection inradius; the crossing & Thm.~\ref{thm:C}\\
+$\delta$, $c$, $v$ & range, gain and speed in Theorem~\ref{thm:Aprime} & Thm.~\ref{thm:Aprime}\\
+$\lambda_i$, $v_i$ & barycentric coordinates and their gradients & \S\ref{sec:prelim}\\
+$d(X)$ & determinant of the vertex matrix & \S\ref{sec:prelim}\\
+$N_L$, $M$, $|\cdot|_M$ & vertical rescaling; $\operatorname{diag}(1,1,1,\eta)$; its norm & \S\ref{sec:rescale}\\
+$\hat v_i$, $a_i$, $b_i$ & rescaled gradients; those of the template and of a general simplex & \S\ref{sec:rescale}\\
+$\ell_i$, $\rho$, $H$ & $M$-norms of $a_i$; their sum; $\sum_iMa_ia_i^{\top}/\ell_i$ & \S\ref{sec:template}\\
+$t_{ij}$, $\delta_{ij}$, $E$ & displacements; the direction $-p_{ij}e_j$; displacement matrix & \S\ref{sec:proofA}\\
+$T_0$, $L_1$ & $77/50$; $1.72108$ & \S\ref{sec:proofA}\\
+$J$, $m_\alpha$, $G$ & the multilinear lower bound \eqref{eq:J}; its linear coefficients; \eqref{eq:G} & \S\ref{sec:proofA}\\
+$\Phi$, $t'$, $\epsilon$ & reciprocal inradius near the template; edge part of $t$; a radius & Lemma~\ref{lem:edgeonly}\\
+$y_i$, $B$, $w_i$ & a projection pattern; the fifth corner; its barycentric weights & \S\ref{sec:corner}\\
+$\varphi$, $\upsilon$, $u$, $\zeta$ & barycentric coordinate of the vertex above $B$ and its coefficients & Lemma~\ref{lem:lift}\\
+$V$, $W$, $\Xi$, $\Theta$ & height offsets; their width; reciprocal inradius; its minimum over $\zeta$ & Lemma~\ref{lem:lift}\\
+$R(y;y_0)$ & best reciprocal inradius with $y_0$ used twice & Lemma~\ref{lem:repeated}\\
+$\mathcal{D}$ & $\min_kF-S$ & Lemma~\ref{lem:crossing}\\
+$e$, $h_i$, $\xi_i$ & $1/L$; horizontal and vertical parts of $v_i$ & \S\ref{sec:proofB}\\
+$\nu_i$, $\psi_i$, $\vartheta_i$ & $|v_i|$; $|h_i|$; $\|h_i\|_1/(\sqrt3\psi_i)$ & \S\ref{sec:proofB}\\
+$\chi$, $C$, $\beta$ & $S(e^2)-\sqrt3$; $2/\sqrt3$; $\sqrt{2\chi}$ & \S\ref{sec:proofB}\\
+$K$, $K_h$, $\Lambda$ & $\sum_iv_iv_i^{\top}/\nu_i$; its first three rows; top eigenvalue of its horizontal block &
+\S\ref{sec:proofB}\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+
+\bibitem{AbiKhuzamBarbara}
+F.~F.~Abi-Khuzam and R.~Barbara, A sharp inequality and the inradius conjecture, \emph{Math. Inequal. Appl.}
+\textbf{4} (2001), 323--326, \url{https://files.ele-math.com/articles/mia-04-30.pdf}.
+
+\bibitem{Farouki}
+R.~T.~Farouki, The Bernstein polynomial basis: a centennial retrospective, \emph{Comput. Aided Geom. Design}
+\textbf{29} (2012), 379--419.
+
+\bibitem{FourCube}
+Y.~Shmalo, The largest inradius of a simplex in the four-dimensional cube, 2026, \url{https://github.com/yspennstate/largest-inradius-simplex-four-cube},
+release v1.0 (commit 85b146e), \url{https://doi.org/10.5281/zenodo.24708124}.
+
+\bibitem{NevskiiHomothety}
+M.~V.~Nevskii, On the minimal positive homothetic image of a simplex containing a convex body, \emph{Math. Notes}
+\textbf{93} (2013), 470--478, \url{https://doi.org/10.1134/S0001434613030140}.
+
+\bibitem{NevskiiBall}
+M.~Nevskii, On some problems related to a simplex and a ball, 2019,
+\href{https://arxiv.org/abs/1905.01937}{arXiv:1905.01937}.
+
+\bibitem{NevskiiSurvey}
+M.~Nevskii, Geometric estimates in linear interpolation on a cube and a ball, 2024,
+\href{https://arxiv.org/abs/2402.11611}{arXiv:2402.11611}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
