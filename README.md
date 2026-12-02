@@ -3,6 +3,8 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
+Zenodo: https://doi.org/10.5281/zenodo.24752233
+
 For L >= 1 let D_L = [-1,1]^3 x [-L,L] and let tau_L be the largest radius of a ball contained in a
 four-dimensional simplex that lies in D_L. For L = 1 the box is the cube and tau_1 = 3/(1+2 sqrt 7). We show that
 the optimal simplex of the cube stays optimal, after stretching, up to an explicit length L_* = 1.72108...: for
